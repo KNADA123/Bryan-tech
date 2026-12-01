@@ -120,20 +120,78 @@ footer{border-color:rgba(22,42,60,.12);color:#71808e}.footer-inner strong{color:
 .art-label{background:rgba(10,28,40,.48)}
 @media(max-width:650px){.links{background:#f8fafb}.service{box-shadow:0 6px 18px rgba(22,42,60,.04)}}
 
+
+/* Editorial redesign: natural photography, clean light surfaces, restrained styling */
+:root{--bg:#f7f7f4;--panel:#fff;--panel2:#f0f1ed;--ink:#202b31;--muted:#667178;--cyan:#277c7b;--blue:#4f7188;--line:#dfe3df}
+body{background:#f7f7f4;color:#202b31;font-family:'DM Sans',Arial,sans-serif}
+body:before{display:none}
+header{background:#f7f7f4;border-bottom:1px solid #e0e3df;backdrop-filter:none}
+.logo{color:#202b31}.logo-mark{background:#dce9e5;color:#244c4b;box-shadow:none;border-radius:3px}
+.logo span{color:#277c7b}.links{color:#4f5c61}.links a:hover{color:#277c7b}.nav-cta{border:1px solid #277c7b;color:#277c7b;border-radius:3px}
+.kicker{border:0;border-radius:0;background:transparent;color:#277c7b;padding:0;letter-spacing:.13em}.pulse{display:none}
+.hero{padding-top:65px;padding-bottom:68px;gap:48px}
+.hero h1{font-weight:700;letter-spacing:-.045em;color:#202b31}
+.hero h1 em{background:none;color:#277c7b;-webkit-text-fill-color:#277c7b}
+.hero-copy{color:#59666c;line-height:1.8}
+.hero .btn-primary,.btn-primary{background:#277c7b;color:#fff;border-radius:3px;box-shadow:none}
+.btn-primary:hover{background:#1f6665;transform:translateY(-1px);box-shadow:none}
+.btn-ghost{border:1px solid #aeb9b7;color:#34464b;border-radius:3px}
+.proof{color:#68757a}.proof b{color:#34464b}.check{color:#277c7b}
+.hero-photo{border:0;border-radius:2px;box-shadow:none}
+.visual:after{inset:10px 0 10px 8px;border-radius:2px;background:linear-gradient(180deg,rgba(10,20,22,0) 38%,rgba(10,20,22,.55) 100%)}
+.visual-caption{left:25px;bottom:28px}.visual-caption strong{font-weight:700}
+.strip{background:#eeefeb;border-color:#dfe3df}.strip-inner{color:#69757a}.strip strong{color:#34464b}
+section.content{padding:78px 0}.section-head h2{font-weight:700;color:#202b31;letter-spacing:-.035em}
+.section-head p{color:#626e73}.overline{color:#277c7b}
+.services{gap:18px}.service{background:#fff;border:1px solid #e1e4df;border-radius:3px;box-shadow:none;min-height:0;padding:0 0 22px}
+.service:hover{transform:none;background:#fff;border-color:#b8cbc5;box-shadow:none}
+.service-photo{height:165px;object-fit:cover;filter:none}
+.service h3{color:#26363b;font-weight:700}.service p{color:#647075}.service .number{color:#8a9697}
+.project-card{background:#fff;border:1px solid #e0e4df;border-radius:3px;box-shadow:none}
+.project-card:hover{transform:none;border-color:#b8cbc5}
+.project-art{height:300px;border-radius:0}.project-art>img{filter:none}
+.project-art:before{background:linear-gradient(180deg,rgba(5,12,18,.02) 12%,rgba(5,12,18,.08) 45%,rgba(5,12,18,.62) 100%)}
+.project-art:after{display:none}
+.art-label{border-radius:2px}.project-meta h3{color:#26363b}.project-meta p{color:#647075}
+.project-type{color:#277c7b}.portfolio-note{color:#707c80}
+.feature-panel{background:#fff;border:1px solid #e0e4df;border-radius:3px;box-shadow:none}
+.feature-line{border-color:#e7e9e5}.feature-line b{color:#26363b}.feature-line small{color:#667178}
+.about-band{border:1px solid #dce3df;border-radius:3px;background:#eaf0ed}
+.about-band h2{color:#26363b}.about-band p{color:#59676c}
+.contact-box{background:#edf1ed;border:1px solid #dce3df;border-radius:3px;box-shadow:none}
+.contact-box h2{color:#26363b}.contact-box p{color:#5e6b70}
+.detail{background:#fff;border:1px solid #e0e4df;border-radius:3px;color:#536168}.detail b{color:#26363b}.detail a{color:#277c7b}
+footer{border-color:#e0e3df;color:#788286}.footer-inner strong{color:#34464b}
+.wa-float{border-radius:4px;box-shadow:0 5px 15px #1a342422}
+.quote-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.quote-points{margin-top:28px;color:#4d6263;font-size:13px}
+.quote-points p{margin:10px 0}
+.quote-form{background:#fff;border:1px solid #e0e4df;padding:28px;border-radius:3px;display:grid;gap:16px}
+.quote-form label{display:grid;gap:7px;color:#34464b;font-size:12px;font-weight:700}
+.quote-form input,.quote-form select,.quote-form textarea{width:100%;padding:12px 13px;border:1px solid #d8dfdc;border-radius:2px;background:#fcfcfa;color:#26363b;font:400 14px 'DM Sans',sans-serif;outline:none}
+.quote-form input:focus,.quote-form select:focus,.quote-form textarea:focus{border-color:#438b83}
+.quote-form textarea{resize:vertical;line-height:1.6}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-note{font-size:11px;line-height:1.6;color:#778286;margin:0}
+.form-status{font-size:12px;color:#277c7b;margin:0}
+.quote-form .btn{justify-self:start;border:0;cursor:pointer}
+@media(max-width:800px){.quote-layout{grid-template-columns:1fr;gap:25px}}
+@media(max-width:650px){.hero{padding-top:48px}.hero h1{font-size:46px}.visual{min-height:320px}.service-photo{height:125px}.quote-form{padding:20px}.form-row{grid-template-columns:1fr}.services{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
 <div class="topline"></div>
 <header><div class="container nav">
 <a class="logo" href="#home"><span class="logo-mark">BT</span> BRYAN <span>TECH</span></a>
-<nav class="links" id="navLinks"><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#approach">Our approach</a><a href="#pricing">Pricing</a><a href="#about">About</a></nav>
+<nav class="links" id="navLinks"><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#approach">Our approach</a><a href="#quote">Request a quote</a><a href="#about">About</a></nav>
 <a class="nav-cta" href="https://api.whatsapp.com/send?phone=2290155072526&text=Hello%20BRYAN%20TECH%2C%20I%20would%20like%20to%20discuss%20a%20project.">Start a project ↗</a>
 <button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
 </div></header>
 <main id="home">
 <section class="container hero">
 <div>
-<div class="kicker"><i class="pulse"></i> DIGITAL SOLUTIONS FROM BENIN</div>
+<div class="kicker"><i class="pulse"></i> INDEPENDENT DIGITAL STUDIO · WORKING WORLDWIDE</div>
 <h1>Make your next<br>move <em>digital.</em></h1>
 <div style="font:700 12px Manrope;letter-spacing:.17em;color:#d8e5f5">INNOVATE TODAY. BUILD TOMORROW.</div>
 <p class="hero-copy">We help ambitious people and businesses turn ideas into a stronger digital presence — through thoughtful design, smart communication and practical technology.</p>
@@ -145,13 +203,13 @@ footer{border-color:rgba(22,42,60,.12);color:#71808e}.footer-inner strong{color:
 <div class="visual-caption"><small>BRYAN TECH · DIGITAL STUDIO</small><strong>Clear ideas. Thoughtful work.</strong><span>Creative design, practical technology and a human approach.</span></div>
 </div>
 </section>
-<div class="strip"><div class="container strip-inner"><strong>DESIGN WITH PURPOSE</strong><span>CREATIVE DIGITAL SERVICES</span><span>BENIN · WEST AFRICA</span><span>CLIENTS EVERYWHERE</span></div></div>
+<div class="strip"><div class="container strip-inner"><strong>DESIGN WITH PURPOSE</strong><span>CREATIVE DIGITAL SERVICES</span><span>BASED IN BENIN · AVAILABLE WORLDWIDE</span><span>CLIENTS EVERYWHERE</span></div></div>
 <section class="content" id="services"><div class="container"><div class="section-head"><div class="overline">What we do</div><h2>Digital tools for real-world ambition.</h2><p>From the first impression to the customer conversation, we help you build a brand that looks clear, credible and ready to grow.</p></div>
 <div class="services">
 <article class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=82" alt="Natural stationery and brand identity materials" loading="lazy"><h3>Graphic Design & Branding</h3><p>Visual identities, promotional designs, flyers and social media content that make your business stand out.</p><span class="number">01 / CREATIVE</span></article>
 <article class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=82" alt="Fresh produce for a retail campaign" loading="lazy"><h3>Digital Marketing</h3><p>Content direction, campaign support and marketing messages designed to reach the right audience.</p><span class="number">02 / VISIBILITY</span></article>
 <article class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=82" alt="Beauty products arranged for an online catalogue" loading="lazy"><h3>WhatsApp Business</h3><p>Business profile setup, product catalogues, greeting messages and a cleaner customer experience.</p><span class="number">03 / CONNECTION</span></article>
-<article class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1535341000823-01aa350a4fbb?auto=format&fit=crop&w=800&q=80" alt="Professional desk with computer and laptop" loading="lazy"><h3>Web & Digital Solutions</h3><p>Modern landing pages and digital business profiles that present your offer clearly on every screen.</p><span class="number">04 / TECHNOLOGY</span></article>
+<article class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80" alt="Professional desk with computer and laptop" loading="lazy"><h3>Web & Digital Solutions</h3><p>Modern landing pages and digital business profiles that present your offer clearly on every screen.</p><span class="number">04 / TECHNOLOGY</span></article>
 </div></div></section>
 
 
@@ -168,13 +226,24 @@ footer{border-color:rgba(22,42,60,.12);color:#71808e}.footer-inner strong{color:
 
 <section class="content" id="approach"><div class="container split"><div class="section-head"><div class="overline">How we work</div><h2>Less noise.<br>More meaningful progress.</h2><p>Good digital work starts by understanding the goal. We keep the process straightforward, communicate clearly and focus on deliverables that serve your business.</p></div>
 <div class="feature-panel"><div class="feature-line"><span class="tick">✦</span><div><b>Understand the objective</b><small>We clarify what you need and who you want to reach.</small></div></div><div class="feature-line"><span class="tick">✦</span><div><b>Shape the right solution</b><small>A clear scope, practical direction and agreed price.</small></div></div><div class="feature-line"><span class="tick">✦</span><div><b>Create and refine</b><small>We develop the work and make agreed adjustments.</small></div></div><div class="feature-line"><span class="tick">✦</span><div><b>Deliver ready to use</b><small>Your assets, content or page prepared for launch.</small></div></div></div></div></section>
-<section class="content" id="pricing"><div class="container"><div class="section-head"><div class="overline">Clear starting points</div><h2>Start with what your business needs.</h2><p>Introductory packages for small businesses, entrepreneurs and independent professionals.</p></div>
-<div class="price-grid">
-<article class="price-card"><div class="kind">STARTER DESIGN</div><h3>Social Visual Pack</h3><div class="amount">5,000 FCFA</div><p>5 promotional designs to give your business a consistent look.</p><a class="btn btn-ghost" href="https://api.whatsapp.com/send?phone=2290155072526&text=Hello%20BRYAN%20TECH%2C%20I%20am%20interested%20in%20the%205%20designs%20package.">Enquire about this ↗</a></article>
-<article class="price-card featured"><div class="kind">BUSINESS VISIBILITY</div><h3>Visibility Pack</h3><div class="amount">15,000 FCFA</div><p>10 promotional visuals plus accompanying texts for your communication.</p><a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=2290155072526&text=Hello%20BRYAN%20TECH%2C%20I%20am%20interested%20in%20the%20Business%20Visibility%20Pack.">Enquire about this ↗</a></article>
-<article class="price-card"><div class="kind">BUSINESS SETUP</div><h3>WhatsApp Business</h3><div class="amount">10,000 FCFA</div><p>Business profile configuration and essential customer communication setup.</p><a class="btn btn-ghost" href="https://api.whatsapp.com/send?phone=2290155072526&text=Hello%20BRYAN%20TECH%2C%20I%20am%20interested%20in%20WhatsApp%20Business%20setup.">Enquire about this ↗</a></article>
-</div><p class="price-note">Monthly content support starts at 35,000 FCFA. Larger or custom projects are quoted individually. Prices are introductory and confirmed before work begins.</p></div></section>
-<section class="content" id="about"><div class="container"><div class="about-band"><div><div class="overline">A digital initiative from Benin</div><h2>Local roots. Global perspective.</h2><p>BRYAN TECH is a digital solutions initiative based in Benin, West Africa. We work to make useful digital services more accessible to entrepreneurs, growing businesses and independent professionals — locally and internationally.</p></div><a class="btn btn-ghost" href="mailto:bryanbill2004@gmail.com">Contact by email ↗</a></div></div></section>
+<section class="content" id="about"><div class="container"><div class="about-band"><div><div class="overline">A digital initiative from Benin</div><h2>Working across borders. Focused on your business.</h2><p>BRYAN TECH is an independent digital services studio based in Benin, working remotely with entrepreneurs, professionals and businesses in Europe, North America and worldwide.</p></div><a class="btn btn-ghost" href="mailto:bryanbill2004@gmail.com">Contact by email ↗</a></div></div></section>
+
+<section class="content" id="quote"><div class="container quote-layout">
+  <div class="section-head"><div class="overline">Project enquiry</div><h2>Tell us what you need.</h2>
+  <p>Share a few details about your project. BRYAN TECH will review your request and respond with a tailored proposal and quotation. We work remotely with clients internationally.</p>
+  <div class="quote-points"><p>✓ Clear project scope</p><p>✓ Tailored quotation — no public price list</p><p>✓ Direct follow-up by WhatsApp or email</p></div>
+  </div>
+  <form class="quote-form" id="quoteForm">
+    <div class="form-row"><label>Full name<input name="name" required autocomplete="name" placeholder="Your full name"></label><label>Business / organisation<input name="company" placeholder="Optional"></label></div>
+    <div class="form-row"><label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@company.com"></label><label>Country<input name="country" required placeholder="Your country"></label></div>
+    <label>Service required<select name="service" required><option value="">Select a service</option><option>Graphic design & brand identity</option><option>Digital marketing & social media content</option><option>WhatsApp Business setup</option><option>Website & landing page development</option><option>Other / combined services</option></select></label>
+    <label>Project details<textarea name="details" rows="5" required placeholder="What do you need? What is the goal, audience and expected timeline?"></textarea></label>
+    <label>Typed signature (your full legal name)<input name="signature" required placeholder="Type your full name as your signature"></label>
+    <p class="form-note">By sending this request, you confirm that the information provided is accurate and that BRYAN TECH may contact you about this project. This is an enquiry signature, not a signed contract or acceptance of a quotation.</p>
+    <button class="btn btn-primary" type="submit">Send project request ↗</button>
+    <p class="form-status" id="formStatus" role="status"></p>
+  </form>
+</div></section>
 <section class="content" id="contact"><div class="container"><div class="contact-box"><div><div class="overline">Have a project in mind?</div><h2>Let’s build<br>something useful.</h2><p>Share your idea, your business or the challenge you want to solve. We’ll take it from there.</p><a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=2290155072526&text=Hello%20BRYAN%20TECH%2C%20I%20would%20like%20to%20discuss%20a%20project.">Start a WhatsApp conversation ↗</a></div>
 <div class="contact-details"><div class="detail"><b>WhatsApp</b><a href="https://api.whatsapp.com/send?phone=2290155072526">+229 01 55 07 25 26</a></div><div class="detail"><b>Email</b><a href="mailto:bryanbill2004@gmail.com">bryanbill2004@gmail.com</a></div><div class="detail"><b>Location</b>Benin, West Africa · Remote services available</div></div>
 </div></div></section>
@@ -185,5 +254,24 @@ footer{border-color:rgba(22,42,60,.12);color:#71808e}.footer-inner strong{color:
 const menu=document.getElementById('menuBtn'),links=document.getElementById('navLinks');
 menu.addEventListener('click',()=>links.classList.toggle('open'));
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+const qf=document.getElementById('quoteForm');
+qf.addEventListener('submit',function(e){
+ e.preventDefault();
+ const d=new FormData(qf);
+ const msg=[
+ 'BRYAN TECH — PROJECT QUOTATION REQUEST',
+ 'Name: '+d.get('name'),
+ 'Business: '+(d.get('company')||'Not provided'),
+ 'Email: '+d.get('email'),
+ 'Country: '+d.get('country'),
+ 'Service: '+d.get('service'),
+ 'Project details: '+d.get('details'),
+ 'Typed signature: '+d.get('signature')
+ ].join('\\n');
+ document.getElementById('formStatus').textContent='Your WhatsApp message is ready. Review it and press Send in WhatsApp.';
+ window.open('https://api.whatsapp.com/send?phone=2290155072526&text='+encodeURIComponent(msg),'_blank','noopener');
+});
+
 </script>
 </body></html>
