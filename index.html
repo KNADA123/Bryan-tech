@@ -198,6 +198,35 @@ footer{border-color:#e0e3df;color:#788286}.footer-inner strong{color:#34464b}
 .detail-dialog .btn{margin-top:12px}
 @media(max-width:600px){.detail-dialog{padding:23px 19px}.detail-dialog h2{font-size:22px}}
 
+
+/* Dedicated internal information pages */
+.site-page{position:fixed;inset:0;z-index:80;overflow-y:auto;background:#f4f6f8;color:#172536;display:none}
+.site-page.active{display:block}
+.site-page-head{position:sticky;top:0;z-index:3;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid #dce4e8}
+.site-page-nav{max-width:1040px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.site-page-nav strong{font:800 15px Manrope;letter-spacing:.12em}
+.site-page-nav button{border:1px solid #ccd8dc;background:#fff;color:#18313a;border-radius:5px;padding:10px 15px;font-weight:700;cursor:pointer}
+.site-page-body{max-width:960px;margin:0 auto;padding:52px 24px 80px}
+.site-page-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#087f91;font-weight:800}
+.site-page-body h1{font:800 clamp(34px,6vw,58px)/1.08 Manrope;letter-spacing:-.045em;margin:13px 0 18px}
+.site-page-lead{font-size:17px;line-height:1.85;color:#526371;max-width:760px}
+.site-page-section{background:#fff;border:1px solid #dfe6e9;border-radius:12px;padding:30px;margin-top:24px}
+.site-page-section h2{font:800 25px Manrope;margin:0 0 13px}
+.site-page-section h3{font:700 16px Manrope;margin:22px 0 8px}
+.site-page-section p,.site-page-section li{color:#53636d;line-height:1.85;font-size:14px}
+.site-page-section ul{padding-left:21px}
+.site-page-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.site-page-card{background:#f5f8f8;border:1px solid #e0e8e8;border-radius:9px;padding:19px}
+.site-page-card h3{margin:0 0 8px}
+.site-page-action{display:inline-flex;margin-top:18px;background:#087f91;color:white;padding:13px 18px;border-radius:5px;font-weight:700}
+.site-page-form{display:grid;gap:13px;margin-top:18px}
+.site-page-form label{display:grid;gap:6px;font-size:13px;font-weight:700;color:#30434c}
+.site-page-form input,.site-page-form textarea,.site-page-form select{width:100%;padding:12px;border:1px solid #ccd8dc;border-radius:5px;background:#fff;font:14px 'DM Sans',sans-serif;color:#172536}
+.site-page-form textarea{min-height:120px}
+.site-page-form button{border:0;cursor:pointer;width:max-content}
+.site-page-small{font-size:12px!important;color:#71818a!important}
+@media(max-width:650px){.site-page-body{padding:35px 17px 60px}.site-page-section{padding:22px 18px}.site-page-columns{grid-template-columns:1fr}.site-page-lead{font-size:15px}}
+
 </style>
 </head>
 <body>
@@ -336,6 +365,49 @@ document.querySelectorAll('.service').forEach((card,i)=>{
 document.querySelectorAll('.project-card').forEach((card,i)=>{
  const b=document.createElement('button');b.type='button';b.className='detail-open';b.textContent='View project details →';b.addEventListener('click',()=>showDetails(projectDetails[i]));card.querySelector('.project-meta').appendChild(b);
 });
+
+
+/* Multi-section internal pages: primary navigation and cards stay on BRYAN TECH */
+(function(){
+ const page=document.createElement('div');page.className='site-page';page.id='sitePage';
+ page.innerHTML='<div class="site-page-head"><div class="site-page-nav"><strong>BRYAN TECH</strong><button type="button" id="pageBack">← Back to website</button></div></div><div class="site-page-body" id="sitePageBody"></div>';
+ document.body.appendChild(page);
+ const body=page.querySelector('#sitePageBody');
+ const close=()=>{page.classList.remove('active');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search)};
+ page.querySelector('#pageBack').addEventListener('click',close);
+ function pageTemplate(kicker,title,lead,section1,section2,cta='quote'){
+  return '<div class="site-page-kicker">'+kicker+'</div><h1>'+title+'</h1><p class="site-page-lead">'+lead+'</p><section class="site-page-section">'+section1+'</section><section class="site-page-section">'+section2+'</section><a class="site-page-action" href="#" data-page="'+cta+'">'+(cta==='quote'?'Request a tailored quotation':'Explore our services')+' →</a>';
+ }
+ const pages={
+  services:()=>pageTemplate('Our services','Digital services built around your goals','Explore the practical services BRYAN TECH can provide remotely for entrepreneurs, professionals and growing businesses. Every project begins with a clear discussion of your needs and a written scope.', '<h2>Creative, communication and technology</h2><div class="site-page-columns"><div class="site-page-card"><h3>Graphic design & branding</h3><p>Visual identity, promotional graphics, flyers, social media designs and practical brand materials that help your business look consistent and recognisable.</p></div><div class="site-page-card"><h3>Digital marketing</h3><p>Content planning, campaign concepts, captions and visual materials designed to explain your offer and help you communicate with your audience.</p></div><div class="site-page-card"><h3>WhatsApp Business</h3><p>Profile organisation, catalogue structure, greeting messages, quick replies and customer conversation guidance. Your account remains yours.</p></div><div class="site-page-card"><h3>Web & digital solutions</h3><p>Responsive landing pages, service presentation, contact paths, enquiry forms and basic launch support for a professional online presence.</p></div></div>', '<h2>What happens after you contact us?</h2><ol><li><b>Discovery:</b> we understand your business, audience, objectives and deadline.</li><li><b>Scope:</b> we describe the deliverables, timeline, required materials and any external costs.</li><li><b>Quotation:</b> you receive a tailored proposal. No fixed public prices are displayed.</li><li><b>Production:</b> work begins only after the scope and terms are agreed.</li><li><b>Delivery:</b> we share the agreed files or digital solution and explain the handover.</li></ol><p>Availability and delivery time depend on the complexity of the project. Third-party subscriptions, domain names, advertising budgets and paid stock assets are quoted separately when needed.</p>'),
+  portfolio:()=>pageTemplate('Portfolio','Concepts that show our creative direction','This portfolio presents illustrative directions for the kind of work BRYAN TECH can develop. It is intended to explain our approach, not to imply that concept examples are commissioned client projects.', '<h2>Four areas of creative direction</h2><div class="site-page-columns"><div class="site-page-card"><h3>Food & retail campaign</h3><p>Natural product photography, a clear promotional headline and adaptable layouts for a retailer or food business.</p></div><div class="site-page-card"><h3>Beauty & product visuals</h3><p>Clean product presentation, restrained colours and readable messages for catalogue or social media use.</p></div><div class="site-page-card"><h3>Small-business website</h3><p>A responsive landing-page structure that introduces the business, explains services and makes contact easy.</p></div><div class="site-page-card"><h3>Brand identity</h3><p>Typography, colour direction and practical applications designed to create consistency across print and digital channels.</p></div></div>', '<h2>Transparency and project delivery</h2><p>The examples shown on the website are concept presentations using stock photography. They are not claims of completed client work, paid campaigns or client endorsements. Original commissioned work will be identified and added with permission.</p><p>For a real project, we first agree on the brief, intended audience, required formats and usage. The final scope and quotation are tailored to your requirements.</p>'),
+  approach:()=>pageTemplate('Our approach','A clear process from idea to delivery','We keep collaboration practical and transparent. You should know what is being created, what information is needed, what it costs and what happens next.', '<h2>Five straightforward stages</h2><ol><li><b>Listen:</b> understand the problem, audience and desired outcome.</li><li><b>Plan:</b> define deliverables, timeline and responsibilities.</li><li><b>Agree:</b> send a written quotation and wait for your approval.</li><li><b>Create:</b> develop the work and review agreed revisions.</li><li><b>Deliver:</b> provide the final assets or launch-ready page.</li></ol>', '<h2>Communication and expectations</h2><p>Projects are handled remotely. We communicate through the contact method agreed with you. You retain ownership of your accounts and passwords; never send passwords, one-time codes or banking credentials through an enquiry form.</p><p>Work starts only after the project scope, price, payment terms and timeline have been accepted by both parties. A request for a quotation is not a contract.</p>'),
+  about:()=>pageTemplate('About BRYAN TECH','Independent digital services from Benin','BRYAN TECH is an independent digital initiative based in Benin, West Africa, working remotely with entrepreneurs, professionals and businesses across borders.', '<h2>Our focus</h2><p>We bring together creative design, digital communication and practical web solutions. The goal is simple: help a business explain what it offers, present itself clearly and give customers an easier way to make contact.</p><p>We work with clients to understand their needs before proposing a solution. The service and deliverables are adapted to the project rather than forced into a fixed package.</p>', '<h2>Working internationally</h2><p>BRYAN TECH welcomes project enquiries from Benin and international markets, including Europe and North America. Remote collaboration is possible by email and WhatsApp.</p><p><b>Tagline:</b> INNOVATE TODAY. BUILD TOMORROW.</p><p><b>Positioning:</b> Digital Solutions · Technology · Innovation.</p>','quote'),
+  contact:()=>pageTemplate('Contact','Tell us what you are planning','Choose the contact route that suits you. For a detailed proposal, use the quotation page so we can understand your project before discussing the next steps.', '<h2>Contact BRYAN TECH</h2><div class="site-page-columns"><div class="site-page-card"><h3>WhatsApp</h3><p>+229 01 55 07 25 26</p><a class="site-page-action" href="https://wa.me/2290155072526" target="_blank" rel="noopener">Open WhatsApp →</a></div><div class="site-page-card"><h3>Email</h3><p>bryanbill2004@gmail.com</p><a class="site-page-action" href="mailto:bryanbill2004@gmail.com">Write an email →</a></div></div>', '<h2>What to include in your message</h2><ul><li>Your name and country.</li><li>Your business or organisation, if applicable.</li><li>The service you are interested in.</li><li>Your objective and expected timeline.</li></ul><p>Do not send passwords, verification codes or sensitive payment information.</p>','quote'),
+  quote:()=>pageTemplate('Project enquiry','Request a tailored quotation','Start with the details of your project. This page explains what we need to prepare a useful proposal. Your request does not commit you to purchase a service.', '<h2>What to prepare before requesting a quote</h2><div class="site-page-columns"><div class="site-page-card"><h3>1. Your objective</h3><p>Explain what you want to achieve: a stronger brand identity, more consistent social content, a website, or a better WhatsApp customer experience.</p></div><div class="site-page-card"><h3>2. Your audience</h3><p>Tell us who you want to reach, where they are located and what they need to understand about your business.</p></div><div class="site-page-card"><h3>3. Your deliverables</h3><p>List the items you need, such as number of designs, website pages, content formats or catalogue entries.</p></div><div class="site-page-card"><h3>4. Your timing</h3><p>Share your preferred deadline and any important launch dates. We will confirm a realistic schedule.</p></div></div>', '<h2>What happens next?</h2><p>We review your information, ask for clarification if needed and prepare a tailored scope with deliverables, timeline and quotation. No public price list is used because each project can have different requirements.</p><p>Only after you review and accept the proposal do we agree on the next steps. Sending an enquiry is not a contract, payment instruction or acceptance of a quote.</p><h3>Send your project details</h3><form class="site-page-form" id="internalQuoteForm"><label>Full name<input name="name" required autocomplete="name"></label><label>Business / organisation<input name="company"></label><label>Email address<input name="email" type="email" required></label><label>Country<input name="country" required></label><label>Service required<select name="service" required><option value="">Choose a service</option><option>Graphic design & brand identity</option><option>Digital marketing & social media content</option><option>WhatsApp Business setup</option><option>Website & landing page development</option><option>Other / combined services</option></select></label><label>Project details<textarea name="details" required placeholder="Objective, audience, deliverables and preferred timeline"></textarea></label><button class="site-page-action" type="submit">Continue to WhatsApp →</button><p class="site-page-small">Your message will open in WhatsApp for you to review and send. No message is sent automatically.</p></form>')
+ };
+ function openPage(key){
+  if(!pages[key])return;
+  body.innerHTML=pages[key]();
+  page.classList.add('active');document.body.style.overflow='hidden';
+  history.replaceState(null,'','#'+key+'-page');
+  body.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPage(a.dataset.page)}));
+  const form=body.querySelector('#internalQuoteForm');
+  if(form)form.addEventListener('submit',e=>{
+   e.preventDefault();const d=new FormData(form);
+   const msg=['BRYAN TECH — PROJECT QUOTATION REQUEST','Name: '+d.get('name'),'Business: '+(d.get('company')||'Not provided'),'Email: '+d.get('email'),'Country: '+d.get('country'),'Service: '+d.get('service'),'Project details: '+d.get('details')].join('\n');
+   window.open('https://wa.me/2290155072526?text='+encodeURIComponent(msg),'_blank','noopener');
+  });
+  page.scrollTop=0;
+ }
+ document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',e=>{const key=(a.getAttribute('href')||'').slice(1);if(pages[key]){e.preventDefault();openPage(key);document.querySelector('#navLinks').classList.remove('open')}}));
+ const start=document.querySelector('.nav-cta');if(start){start.textContent='Request a quotation →';start.href='#quote';start.addEventListener('click',e=>{e.preventDefault();openPage('quote')})}
+ document.querySelectorAll('.hero-actions a').forEach(a=>{a.addEventListener('click',e=>{if(/whatsapp|api\.whatsapp/i.test(a.href)){e.preventDefault();openPage('quote')}})});
+ document.querySelectorAll('.service').forEach((card,i)=>{const b=card.querySelector('.detail-open');if(b){b.textContent='Read full service details →';b.addEventListener('click',e=>{e.stopImmediatePropagation();openPage('services')},true)}});
+ document.querySelectorAll('.project-card').forEach(card=>{const b=card.querySelector('.detail-open');if(b){b.textContent='Read portfolio details →';b.addEventListener('click',e=>{e.stopImmediatePropagation();openPage('portfolio')},true)}});
+ const logo=document.querySelector('.logo');if(logo)logo.addEventListener('click',e=>{if(page.classList.contains('active')){e.preventDefault();close()}});
+ const floating=document.querySelector('.wa-float');if(floating)floating.addEventListener('click',e=>{e.preventDefault();openPage('contact')});
+})();
 
 </script>
 </body></html>
