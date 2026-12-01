@@ -21,13 +21,42 @@ section.content{padding:105px 0}.section-head{max-width:680px;margin-bottom:42px
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:65px}.visual{min-height:400px}.services{grid-template-columns:repeat(2,1fr)}.split{gap:35px}.links{gap:18px}.price-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.container{width:calc(100% - 34px)}.nav{height:68px}.menu{display:block}.links{display:none;position:absolute;top:68px;left:0;right:0;padding:20px 24px;background:#0b1422;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.nav-cta{display:none}.hero{padding:55px 0 60px;gap:12px}.hero h1{font-size:48px}.hero-copy{font-size:14px}.visual{min-height:340px}.dashboard{padding:14px}.float-tag{left:-5px}.float-card{right:-4px}.strip-inner{justify-content:center;text-align:center}.content{padding:75px 0!important}.services{grid-template-columns:1fr 1fr;gap:10px}.service{padding:19px 15px;min-height:225px}.split{grid-template-columns:1fr}.price-grid{grid-template-columns:1fr}.price-card p{min-height:0}.about-band{padding:28px;display:block}.about-band .btn{margin-top:20px}.contact-box{grid-template-columns:1fr;padding:30px 23px}.contact-box h2{font-size:31px}.footer-inner{display:block}.footer-inner span{display:block;margin:5px 0}}
 @media(max-width:390px){.hero h1{font-size:42px}.services{grid-template-columns:1fr}.service{min-height:auto}.proof{gap:12px}}
+
+/* PORTFOLIO STUDIO */
+.portfolio-intro{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:38px}.portfolio-intro .section-head{margin:0}
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.project-card{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#111d2d,#0b1422);transition:transform .3s,border-color .3s}
+.project-card:hover{transform:translateY(-5px);border-color:#57e1e866}
+.project-art{height:300px;position:relative;overflow:hidden;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 70% 20%,#4269a84c,transparent 48%),linear-gradient(135deg,#14253a,#0a1220)}
+.project-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#ffffff08 50%,transparent 70%)}
+.art-label{position:absolute;top:17px;left:18px;color:#9eb0c7;font-size:9px;letter-spacing:.18em;z-index:2}
+.poster-design{width:205px;height:245px;position:relative;padding:22px 17px;background:linear-gradient(145deg,#e6f2ec,#b8d7c9);color:#102a26;box-shadow:0 20px 45px #0008;transform:rotate(-5deg)}
+.poster-design small{font-size:8px;letter-spacing:.2em;font-weight:800}.poster-design h3{font:800 29px/.95 Manrope;letter-spacing:-.07em;margin:26px 0 8px}.poster-design p{font-size:9px;line-height:1.4;max-width:120px}.poster-orb{position:absolute;width:105px;height:105px;border-radius:50%;right:-18px;bottom:24px;background:radial-gradient(circle at 35% 30%,#e9c78a,#b65c35 65%,#552e30);box-shadow:inset -12px -12px 20px #45251c66}
+.product-scene{width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:20px;background:radial-gradient(ellipse at center,#29445b,#101b2a 65%);position:relative}
+.bottle{height:195px;width:75px;border-radius:18px 18px 23px 23px;background:linear-gradient(90deg,#7a9d8e,#d5e9d5 35%,#779e8b 75%,#385d54);box-shadow:20px 22px 30px #0008;position:relative;transform:rotate(7deg)}
+.bottle:before{content:"";position:absolute;top:-22px;left:23px;width:29px;height:26px;background:linear-gradient(90deg,#c6d8ce,#eff8e9,#78998a);border-radius:5px 5px 2px 2px}
+.bottle:after{content:"PURE\A BOTANICAL\A 01";white-space:pre;position:absolute;top:65px;left:7px;right:7px;padding:12px 2px;background:#e9eee0;color:#1a4039;text-align:center;font:800 10px/1.6 Manrope;letter-spacing:.08em}
+.product-copy{max-width:140px;color:#eaf5ef}.product-copy small{font-size:8px;letter-spacing:.2em;color:#9ad9c0}.product-copy strong{display:block;font:800 25px/1.05 Manrope;margin:10px 0}.product-copy span{font-size:9px;color:#a6c0b6}
+.web-scene{width:100%;max-width:420px;border:1px solid #ffffff30;border-radius:12px;overflow:hidden;background:#0c1421;box-shadow:0 22px 55px #0008;transform:rotate(2deg)}
+.web-top{height:23px;background:#1a293c;display:flex;align-items:center;padding:0 10px;gap:4px}.web-top i{width:5px;height:5px;border-radius:50%;background:#71849b}.web-body{padding:20px;display:grid;grid-template-columns:1fr .8fr;gap:14px;min-height:190px;background:linear-gradient(120deg,#12273a,#101726)}
+.web-copy small{font-size:7px;color:#7be3dc;letter-spacing:.18em}.web-copy b{display:block;font:800 22px/1.05 Manrope;margin:12px 0}.web-copy p{font-size:8px;color:#9fb0c4}.web-copy i{display:inline-block;background:#6de0d7;color:#071b21;border-radius:4px;padding:7px 10px;font-size:7px;font-style:normal;font-weight:800}
+.web-visual{border-radius:8px;background:radial-gradient(circle at 50% 35%,#85d8d2,#315c70 45%,#182a40);position:relative;overflow:hidden}.web-visual:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;border:14px solid #ffffff35;left:20px;top:30px;box-shadow:0 0 35px #8fffe766}
+.brand-board{width:85%;height:210px;display:grid;grid-template-columns:1fr 1fr;gap:9px;transform:rotate(-3deg)}
+.brand-tile{display:grid;place-items:center;position:relative;overflow:hidden;border-radius:5px}
+.brand-tile:first-child{grid-column:span 2;background:#e6d9c2;color:#172b34;font:800 25px Manrope;letter-spacing:.14em}
+.brand-tile:nth-child(2){background:#183f4c;color:#d4f1e7;font:700 13px Manrope;letter-spacing:.12em}
+.brand-tile:nth-child(3){background:#d7a56e;color:#35271f;font:700 12px Manrope}
+.project-meta{padding:20px 22px 23px}.project-type{color:var(--cyan);font-size:9px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}.project-meta h3{font:700 19px Manrope;margin:7px 0}.project-meta p{font-size:12px;color:#9ba9bd;margin:0;line-height:1.7}
+.portfolio-note{margin-top:18px;color:#8494a9;font-size:11px;line-height:1.7}
+@media(max-width:650px){.portfolio-grid{grid-template-columns:1fr}.project-art{height:260px}.portfolio-intro{display:block}.portfolio-intro .section-head{margin-bottom:0}.brand-board{height:190px}}
+
 </style>
 </head>
 <body>
 <div class="topline"></div>
 <header><div class="container nav">
 <a class="logo" href="#home"><span class="logo-mark">BT</span> BRYAN <span>TECH</span></a>
-<nav class="links" id="navLinks"><a href="#services">Services</a><a href="#approach">Our approach</a><a href="#pricing">Pricing</a><a href="#about">About</a></nav>
+<nav class="links" id="navLinks"><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#approach">Our approach</a><a href="#pricing">Pricing</a><a href="#about">About</a></nav>
 <a class="nav-cta" href="https://api.whatsapp.com/send?phone=2290155072526&text=Hello%20BRYAN%20TECH%2C%20I%20would%20like%20to%20discuss%20a%20project.">Start a project ↗</a>
 <button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
 </div></header>
@@ -38,7 +67,7 @@ section.content{padding:105px 0}.section-head{max-width:680px;margin-bottom:42px
 <h1>Make your next<br>move <em>digital.</em></h1>
 <div style="font:700 12px Manrope;letter-spacing:.17em;color:#d8e5f5">INNOVATE TODAY. BUILD TOMORROW.</div>
 <p class="hero-copy">We help ambitious people and businesses turn ideas into a stronger digital presence — through thoughtful design, smart communication and practical technology.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=2290155072526&text=Hello%20BRYAN%20TECH%2C%20I%20would%20like%20to%20start%20a%20project.">Let’s talk about your project <span>↗</span></a><a class="btn btn-ghost" href="#services">Explore what we do <span>↓</span></a></div>
+<div class="hero-actions"><a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=2290155072526&text=Hello%20BRYAN%20TECH%2C%20I%20would%20like%20to%20start%20a%20project.">Let’s talk about your project <span>↗</span></a><a class="btn btn-ghost" href="#portfolio">View selected work <span>↗</span></a></div>
 <div class="proof"><span><i class="check">✦</i><b>Creative thinking</b></span><span><i class="check">✦</i><b>Practical solutions</b></span><span><i class="check">✦</i><b>Worldwide reach</b></span></div>
 </div>
 <div class="visual" aria-label="Digital strategy dashboard illustration"><div class="glow"></div><div class="dashboard">
@@ -56,6 +85,18 @@ section.content{padding:105px 0}.section-head{max-width:680px;margin-bottom:42px
 <article class="service"><div class="icon">◉</div><h3>WhatsApp Business</h3><p>Business profile setup, product catalogues, greeting messages and a cleaner customer experience.</p><span class="number">03 / CONNECTION</span></article>
 <article class="service"><div class="icon">⌘</div><h3>Web & Digital Solutions</h3><p>Modern landing pages and digital business profiles that present your offer clearly on every screen.</p><span class="number">04 / TECHNOLOGY</span></article>
 </div></div></section>
+
+<section class="content" id="portfolio"><div class="container">
+<div class="portfolio-intro"><div class="section-head"><div class="overline">Selected creative work</div><h2>Ideas, given a visual identity.</h2><p>A showcase of the creative direction and digital experiences BRYAN TECH can build. Each concept is designed to demonstrate a different skill and visual language.</p></div></div>
+<div class="portfolio-grid">
+<article class="project-card"><div class="project-art"><span class="art-label">01 / CAMPAIGN DESIGN</span><div class="poster-design"><small>FRESH. NATURAL. EVERY DAY.</small><h3>FEEL<br>GOOD<br>FOOD.</h3><p>Bring a little more freshness into your everyday.</p><div class="poster-orb"></div></div></div><div class="project-meta"><div class="project-type">Brand campaign · Concept project</div><h3>Fresh food, bold presence</h3><p>A vibrant promotional direction for a modern food and beverage brand — built to catch attention on social media and in print.</p></div></article>
+<article class="project-card"><div class="project-art"><span class="art-label">02 / PRODUCT VISUALS</span><div class="product-scene"><div class="bottle"></div><div class="product-copy"><small>BOTANICAL SKINCARE</small><strong>PURE<br>BY NATURE.</strong><span>Less noise. More nature.</span></div></div></div><div class="project-meta"><div class="project-type">Product identity · Concept project</div><h3>Pure botanical essentials</h3><p>A premium product presentation concept exploring packaging, art direction, product storytelling and clean visual hierarchy.</p></div></article>
+<article class="project-card"><div class="project-art"><span class="art-label">03 / WEB EXPERIENCE</span><div class="web-scene"><div class="web-top"><i></i><i></i><i></i></div><div class="web-body"><div class="web-copy"><small>MOVE WITH PURPOSE</small><b>Make space<br>for better.</b><p>A clear digital home for a growing business.</p><i>DISCOVER MORE ↗</i></div><div class="web-visual"></div></div></div></div><div class="project-meta"><div class="project-type">Web design · Concept project</div><h3>A sharper digital storefront</h3><p>A responsive landing-page concept focused on clear messaging, confident visuals and a direct path from visitor to enquiry.</p></div></article>
+<article class="project-card"><div class="project-art"><span class="art-label">04 / BRAND SYSTEM</span><div class="brand-board"><div class="brand-tile">NORTH / STUDIO</div><div class="brand-tile">MAKE<br>IT MATTER.</div><div class="brand-tile">IDENTITY · CULTURE · FORM</div></div></div><div class="project-meta"><div class="project-type">Brand identity · Concept project</div><h3>North Studio identity system</h3><p>A flexible identity direction combining typography, a restrained colour palette and consistent brand applications.</p></div></article>
+</div>
+<p class="portfolio-note">Portfolio transparency: these are self-initiated concept projects created to demonstrate creative direction and capabilities. They are not presented as commissioned client work. New commissioned work will be added with client permission.</p>
+</div></section>
+
 <section class="content" id="approach"><div class="container split"><div class="section-head"><div class="overline">How we work</div><h2>Less noise.<br>More meaningful progress.</h2><p>Good digital work starts by understanding the goal. We keep the process straightforward, communicate clearly and focus on deliverables that serve your business.</p></div>
 <div class="feature-panel"><div class="feature-line"><span class="tick">✦</span><div><b>Understand the objective</b><small>We clarify what you need and who you want to reach.</small></div></div><div class="feature-line"><span class="tick">✦</span><div><b>Shape the right solution</b><small>A clear scope, practical direction and agreed price.</small></div></div><div class="feature-line"><span class="tick">✦</span><div><b>Create and refine</b><small>We develop the work and make agreed adjustments.</small></div></div><div class="feature-line"><span class="tick">✦</span><div><b>Deliver ready to use</b><small>Your assets, content or page prepared for launch.</small></div></div></div></div></section>
 <section class="content" id="pricing"><div class="container"><div class="section-head"><div class="overline">Clear starting points</div><h2>Start with what your business needs.</h2><p>Introductory packages for small businesses, entrepreneurs and independent professionals.</p></div>
