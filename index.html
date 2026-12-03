@@ -234,30 +234,38 @@ footer{border-color:#e0e3df;color:#788286}.footer-inner strong{color:#34464b}
 @media(max-width:650px){.site-page-body{padding:35px 17px 60px}.site-page-section{padding:22px 18px}.site-page-columns{grid-template-columns:1fr}.site-page-lead{font-size:15px}}
 
 
-/* BRYAN TECH FEATURED PROMOTIONAL FLYER */
-.promo-flyer{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:clamp(26px,5vw,54px);border:1px solid #57e1e85c;border-radius:22px;background:radial-gradient(ellipse at 85% 15%,#5c79ff35,transparent 42%),linear-gradient(125deg,#142b3d,#0b1422 72%);box-shadow:0 25px 70px #0005}
-.promo-flyer:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #57e1e82b;border-radius:50%;right:12%;top:-145px;box-shadow:0 0 0 28px #57e1e809,0 0 0 58px #57e1e806}
-.promo-copy,.promo-art{position:relative;z-index:1}
-.promo-kicker{display:inline-flex;padding:7px 11px;border:1px solid #57e1e84a;border-radius:30px;color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.promo-copy h2{font:800 clamp(34px,5vw,58px)/1.02 Manrope,sans-serif;letter-spacing:-.055em;margin:19px 0 14px}
-.promo-copy h2 em{font-style:normal;color:var(--cyan)}
-.promo-copy>p{max-width:520px;color:#b1bfd0;font-size:14px;line-height:1.8}
-.promo-list{display:grid;grid-template-columns:1fr 1fr;gap:11px 18px;margin:24px 0;color:#e4edf6;font-size:12px}
-.promo-list span:before{content:"✓";color:var(--cyan);font-weight:900;margin-right:9px}
-.promo-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.promo-art{min-height:310px;display:grid;place-items:center}
-.promo-poster{width:min(100%,340px);min-height:340px;padding:28px;position:relative;overflow:hidden;border-radius:17px;background:linear-gradient(145deg,#d8f5ed,#a4d6d1 58%,#759fb1);color:#092632;box-shadow:0 25px 55px #0008;transform:rotate(2deg)}
-.promo-poster:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #0b526344;border-radius:50%;right:-95px;bottom:-85px;box-shadow:0 0 0 22px #0b526310,0 0 0 46px #0b52630a}
-.promo-poster .poster-brand{font:800 13px Manrope;letter-spacing:.2em}
-.promo-poster .poster-mark{display:inline-grid;place-items:center;width:31px;height:31px;margin-right:8px;border-radius:9px;background:#0b3442;color:#73eee4}
-.promo-poster h3{font:800 clamp(34px,4vw,48px)/.96 Manrope;letter-spacing:-.06em;margin:40px 0 12px;max-width:260px}
-.promo-poster h3 span{color:#087c83}
-.promo-poster p{font-size:12px;line-height:1.6;max-width:230px;color:#21444c}
-.poster-services{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px}
-.poster-services span{padding:6px 9px;border:1px solid #174c5055;border-radius:20px;font-size:9px;font-weight:700}
-.poster-contact{position:absolute;left:28px;right:28px;bottom:25px;padding-top:13px;border-top:1px solid #174c5044;font-size:10px;font-weight:800;letter-spacing:.03em}
-@media(max-width:760px){.promo-flyer{grid-template-columns:1fr}.promo-art{min-height:300px}.promo-poster{min-height:320px}.promo-list{font-size:11px}}
-@media(max-width:390px){.promo-list{grid-template-columns:1fr}.promo-copy h2{font-size:38px}}
+/* BRYAN TECH — PREMIUM PROMOTIONAL PANEL */
+.promo-flyer{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(28px,5.5vw,68px);border:1px solid #dce6ee;border-radius:26px;background:linear-gradient(135deg,#fff 0%,#f5f9fc 58%,#edf7f7 100%);box-shadow:0 22px 65px rgba(17,42,62,.09)}
+.promo-flyer:before{content:"";position:absolute;z-index:-1;width:470px;height:470px;right:-190px;top:-250px;border:1px solid #b8d8dc;border-radius:50%;box-shadow:0 0 0 42px rgba(62,155,164,.045),0 0 0 84px rgba(62,155,164,.035)}
+.promo-flyer:after{content:"";position:absolute;z-index:-1;width:260px;height:260px;left:35%;bottom:-225px;border-radius:50%;background:#d9f0ee;filter:blur(3px)}
+.promo-copy,.promo-art{position:relative;z-index:1;min-width:0}
+.promo-kicker{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #c9e4e2;border-radius:5px;background:#f0f9f8;color:#176b70;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.promo-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#26a6a1;box-shadow:0 0 0 4px #26a6a11c}
+.promo-copy h2{font:800 clamp(36px,5.2vw,62px)/.99 Manrope,sans-serif;letter-spacing:-.065em;color:#142b3d;margin:23px 0 18px}
+.promo-copy h2 em{font-style:normal;color:#16878a}
+.promo-copy>p{max-width:510px;color:#607181;font-size:14px;line-height:1.85}
+.promo-list{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:28px 0 30px;color:#263c4d;font-size:12px;font-weight:650}
+.promo-list span{display:flex;align-items:center;gap:10px}
+.promo-list span:before{content:"✓";display:grid;place-items:center;flex:0 0 19px;width:19px;height:19px;border-radius:50%;background:#e1f3f0;color:#16878a;font-size:11px;font-weight:900}
+.promo-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}
+.promo-actions .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:0 19px;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:.01em;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.promo-actions .btn:hover{transform:translateY(-2px)}
+.promo-actions .btn-primary{background:#15364a;color:#fff;box-shadow:0 8px 20px #15364a22}
+.promo-actions .btn-ghost{border:1px solid #cbd8e0;background:#fff;color:#18384b}
+.promo-art{min-height:360px;display:grid;place-items:center;padding:12px}
+.promo-poster{width:min(100%,355px);min-height:365px;padding:30px;position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(150deg,#15394b 0%,#102b3c 62%,#0e2536 100%);color:#fff;box-shadow:0 25px 55px rgba(15,42,59,.24);transform:none}
+.promo-poster:before{content:"";position:absolute;inset:13px;border:1px solid rgba(148,222,218,.2);border-radius:8px;pointer-events:none}
+.promo-poster:after{content:"";position:absolute;width:235px;height:235px;right:-112px;bottom:-110px;border:1px solid rgba(105,218,209,.4);border-radius:50%;box-shadow:0 0 0 22px rgba(105,218,209,.07),0 0 0 48px rgba(105,218,209,.045)}
+.promo-poster .poster-brand{position:relative;z-index:1;display:flex;align-items:center;font:800 12px Manrope,sans-serif;letter-spacing:.2em;color:#f5ffff}
+.promo-poster .poster-mark{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border:1px solid #64d8cf;border-radius:8px;background:#1b5962;color:#8af0e6;font:800 17px Manrope}
+.promo-poster h3{position:relative;z-index:1;font:800 clamp(35px,4vw,49px)/.98 Manrope,sans-serif;letter-spacing:-.06em;margin:48px 0 14px;max-width:265px;color:#fff}
+.promo-poster h3 span{color:#77ded5}
+.promo-poster p{position:relative;z-index:1;font-size:12px;line-height:1.75;max-width:235px;color:#c3d6df}
+.poster-services{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:25px}
+.poster-services span{padding:7px 9px;border:1px solid #ffffff35;border-radius:4px;color:#d8f3f0;font-size:9px;font-weight:800;letter-spacing:.1em}
+.poster-contact{position:absolute;z-index:1;left:30px;right:30px;bottom:28px;padding-top:14px;border-top:1px solid #ffffff35;color:#d8e8ed;font-size:10px;font-weight:750;line-height:1.7;letter-spacing:.06em}
+@media(max-width:760px){.promo-flyer{grid-template-columns:1fr;gap:20px;padding:28px 22px}.promo-art{min-height:340px;padding:0}.promo-poster{min-height:345px}.promo-copy h2{font-size:clamp(38px,10vw,54px)}}
+@media(max-width:420px){.promo-list{grid-template-columns:1fr;gap:11px}.promo-art{min-height:320px}.promo-poster{min-height:330px;padding:26px}.promo-poster h3{margin-top:38px}.poster-contact{left:26px;right:26px;bottom:24px}}
 
 </style>
 </head>
