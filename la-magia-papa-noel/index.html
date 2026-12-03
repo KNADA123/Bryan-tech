@@ -53,7 +53,7 @@
 <p style="text-align:right;color:#b51f36;font-family:'Playfair Display',serif;font-size:22px;margin-bottom:0">Y así, la Navidad volvió a brillar para todos. ✨</p>
 </div></div></section>\n<div class="quote"><p>“Hay una magia especial en hacer feliz a alguien sin esperar nada a cambio.”</p><span>El verdadero espíritu de la Navidad</span></div>
 <section class="section dark"><div class="wrap"><div class="section-head"><div class="eyebrow">Cómo participar</div><h2>Tu historia puede formar parte de esta Navidad.</h2><p>El proceso es sencillo. Responde con sinceridad y envía tu candidatura.</p></div><div class="steps"><div class="step"><b>01</b><h3>Conoce la iniciativa</h3><p>Lee la información de esta página y descubre el espíritu de esta acción navideña.</p></div><div class="step"><b>02</b><h3>Responde tres preguntas</h3><p>Contesta tres preguntas bíblicas sencillas para completar tu participación.</p></div><div class="step"><b>03</b><h3>Envía tu candidatura</h3><p>Comparte tus datos de contacto. El equipo revisará tu mensaje y podrá comunicarse contigo.</p></div></div></div></section>
-<section class="section dark" id="convocatoria" style="padding-top:20px"><div class="wrap formgrid"><div class="formintro"><div class="eyebrow">Convocatoria navideña</div><h2>¿Te gustaría recibir una sorpresa?</h2><p>Completa el formulario con tus datos y responde las tres preguntas. No hay respuestas complicadas: queremos conocer tu interés y compartir el espíritu de la Navidad.</p><p><strong>Importante:</strong> enviar una candidatura no garantiza la recepción de un regalo. La participación y las éventuelles visitas se confirmarán directamente con las personas seleccionadas.</p></div>
+<section class="section dark" id="convocatoria" style="padding-top:20px"><div class="wrap formgrid"><div class="formintro"><div class="eyebrow">Convocatoria navideña</div><h2>¿Te gustaría recibir una sorpresa?</h2><p>Completa el formulario con tus datos y responde las tres preguntas. No hay respuestas complicadas: queremos conocer tu interés y compartir el espíritu de la Navidad.</p><p><strong>Importante:</strong> enviar una candidatura no garantiza la recepción de un regalo. La participación y las posibles visitas se confirmarán directamente con las personas seleccionadas.</p></div>
 <form class="formbox" id="candidateForm"><h3>Formulario de participación</h3><p>Completa todos los campos marcados como obligatorios.</p>
 <div class="field"><label for="fullname">Nombre completo *</label><input id="fullname" name="Nombre completo" required autocomplete="name" placeholder="Tu nombre y apellido"></div>
 <div class="field"><label for="email">Correo electrónico *</label><input id="email" name="Correo electrónico" type="email" required autocomplete="email" placeholder="tu@email.com"></div>
@@ -69,7 +69,7 @@
 </form></div></section>
 <footer class="footer"><div class="wrap footerin"><div><div class="footbrand">La Magia de Papá Noel</div><p>Niños felices · Regalos · Alegría · Navidad 2026.</p></div><div><a href="#inicio">Volver arriba ↑</a><p>Contacto: <a href="mailto:LamagiadelaNavidad22@proton.me">LamagiadelaNavidad22@proton.me</a><p>© 2026 · La Magia de Papá Noel</p></p></div></div></footer>
 <script>
-/* CONFIGURACIÓN: sustituir por el correo real del organizador antes de publicar el formulario. */
+/* Correo de recepción configurado para las candidaturas. */
 const DESTINATION_EMAIL = "LamagiadelaNavidad22@proton.me";
 const form = document.getElementById("candidateForm");
 const statusBox = document.getElementById("formStatus");
@@ -91,7 +91,7 @@ form.addEventListener("submit", async (event) => {
  try {
    const response = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(DESTINATION_EMAIL), {
      method: "POST", headers: {"Content-Type":"application/json","Accept":"application/json"},
-     body: JSON.stringify({...payload, _subject:"Nueva candidatura — La Magia de Papá Noel", _template:"table", _captcha:"true"})
+     body: JSON.stringify({...payload, _subject:"Nueva candidatura — La Magia de Papá Noel", _template:"table", _captcha:"false"})
    });
    if (!response.ok) throw new Error("No se pudo enviar");
    statusBox.style.display = "block"; statusBox.style.background="#e9f3e9"; statusBox.style.color="#1b5730";
