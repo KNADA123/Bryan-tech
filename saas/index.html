@@ -71,7 +71,7 @@ td{color:#34433b}
 #pageContent .welcome{margin-bottom:20px}
 #settingsForm{max-width:100%}
 #settingsForm .field{max-width:620px}
-@media(max-width:580px){.sidebar{background:#fff;border-top:1px solid #dfe7e2;box-shadow:0 -5px 20px #1c34240a}.nav button.active{background:#eaf3ee}.topbar{background:#fff}.stat{box-shadow:none}.panel{box-shadow:none}th,td{padding:12px 11px}}
+@media(max-width:580px){.nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 1px}.nav .ico{width:auto;font-size:15px}.navtxt{display:block!important;font-size:9px;line-height:1.1;white-space:nowrap;color:#64736b}.nav button.active .navtxt{color:#1e5e48;font-weight:700}.sidebar{background:#fff;border-top:1px solid #dfe7e2;box-shadow:0 -5px 20px #1c34240a}.nav button.active{background:#eaf3ee}.topbar{background:#fff}.stat{box-shadow:none}.panel{box-shadow:none}th,td{padding:12px 11px}}
 
 </style></head>
 <body>
@@ -85,7 +85,7 @@ td{color:#34433b}
  </section>
 </div>
 <div id="appView" class="app hidden">
- <aside class="sidebar"><div class="side-brand"><div class="brand">BRYAN <span>TECH</span></div><div class="muted small" style="margin-top:7px">ALL-IN-ONE</div></div><div class="side-label">Espace de travail</div><nav class="nav" id="nav"><button class="active" data-page="overview"><span class="ico">◫</span><span class="navtxt">Vue générale</span></button><button data-page="products"><span class="ico">▦</span><span class="navtxt">Produits</span></button><button data-page="orders"><span class="ico">▤</span><span class="navtxt">Commandes</span></button><button data-page="contacts"><span class="ico">♙</span><span class="navtxt">Clients</span></button><button data-page="sites"><span class="ico">⌘</span><span class="navtxt">Sites web</span></button><button data-page="settings"><span class="ico">⚙</span><span class="navtxt">Paramètres</span></button></nav><div class="sidebar-bottom"><div class="user-chip" id="userEmail"></div><button class="btn secondary full" id="logoutBtn">Déconnexion</button></div></aside>
+ <aside class="sidebar"><div class="side-brand"><div class="brand">BRYAN <span>TECH</span></div><div class="muted small" style="margin-top:7px">ALL-IN-ONE</div></div><div class="side-label">Espace de travail</div><nav class="nav" id="nav"><button class="active" data-page="overview"><span class="ico">◫</span><span class="navtxt">Accueil</span></button><button data-page="products"><span class="ico">▦</span><span class="navtxt">Produits</span></button><button data-page="orders"><span class="ico">▤</span><span class="navtxt">Commandes</span></button><button data-page="contacts"><span class="ico">♙</span><span class="navtxt">Clients</span></button><button data-page="sites"><span class="ico">⌘</span><span class="navtxt">Sites</span></button><button data-page="settings"><span class="ico">⚙</span><span class="navtxt">Réglages</span></button></nav><div class="sidebar-bottom"><div class="user-chip" id="userEmail"></div><button class="btn secondary full" id="logoutBtn">Déconnexion</button></div></aside>
  <main class="main"><header class="topbar"><h1 id="pageTitle">Vue générale</h1><div class="small muted" id="businessLabel"></div></header><div class="content" id="pageContent"></div></main>
 </div>
 <div id="modalRoot"></div>
