@@ -117,12 +117,59 @@ window.goPage=p=>{page=p;document.querySelectorAll('#nav button').forEach(x=>x.c
 $('profileQuick').onclick=()=>window.goPage('profile');
 $('profileSideBtn').onclick=()=>window.goPage('profile');
 function updateTopbarProfile(){const m=user?.user_metadata||{},n=m.full_name||user?.email?.split('@')[0]||'Mon profil',u=m.avatar_url||'';$('topProfileName').textContent=n.split(' ')[0];$('topAvatar').innerHTML=u?'<img src="'+esc(u)+'" alt="Photo" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':esc((n[0]||'B').toUpperCase());$('userEmail').textContent=user?.email||''}
-function renderProfile(){const m=user?.user_metadata||{},a=m.avatar_url||'',n=m.full_name||'',phone=m.phone||'',city=m.city||'',country=m.country||'',job=m.job_title||'',bio=m.bio||'';const initial=(n[0]||user.email?.[0]||'B').toUpperCase();$('pageContent').innerHTML='<div class="welcome"><div><h2>Mon profil personnel</h2><div class="muted">Informations de votre compte, séparées de votre entreprise.</div></div></div><div class="profile-layout"><section class="profile-card"><div class="profile-head"><div class="avatar large" id="profileAvatar">'+(a?'<img src="'+esc(a)+'" alt="Photo de profil" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':esc(initial))+'</div><div><h3>'+esc(n||'Votre nom')+'</h3><div class="muted small">'+esc(user.email||'')+'</div><label class="btn secondary" for="avatarFile" style="display:inline-block;margin-top:10px;cursor:pointer">Changer la photo</label><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp" class="hidden"><div class="muted small">JPG, PNG, WebP · 1 Mo maximum</div></div></div><form id="profileForm"><div class="field"><label>Nom complet</label><input name="full_name" maxlength="100" value="'+esc(n)+'" required></div><div class="field"><label>Téléphone</label><input name="phone" maxlength="30" value="'+esc(phone)+'"></div><div class="field"><label>Ville</label><input name="city" maxlength="80" value="'+esc(city)+'"></div><div class="field"><label>Pays</label><input name="country" maxlength="80" value="'+esc(country)+'"></div><div class="field"><label>Profession / fonction</label><input name="job_title" maxlength="100" value="'+esc(job)+'"></div><div class="field"><label>À propos de moi</label><textarea name="bio" maxlength="500">'+esc(bio)+'</textarea></div><button class="btn primary">Enregistrer mon profil</button><div id="profileMsg"></div></form></section><div><section class="profile-card"><h3>Informations du compte</h3><div class="field"><label>E-mail de connexion</label><input value="'+esc(user.email||'')+'" disabled></div><div class="field"><label>Compte créé le</label><input value="'+(user.created_at?new Date(user.created_at).toLocaleDateString('fr-FR'):'—')+'" disabled></div></section><section class="profile-card"><h3>Sécurité du compte</h3><form id="passwordForm"><div class="field"><label>Nouveau mot de passe</label><input name="password" type="password" minlength="8" required autocomplete="new-password"></div><div class="field"><label>Confirmer le mot de passe</label><input name="confirm" type="password" minlength="8" required autocomplete="new-password"></div><button class="btn secondary">Mettre à jour le mot de passe</button><div id="passwordMsg"></div></form></section><section class="profile-card"><h3>Session</h3><p class="muted small">Déconnexion de cet appareil.</p><button class="btn danger full" id="profileLogout">Déconnexion</button></section></div></div>';
-$('profileForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),patch={full_name:String(f.get('full_name')).trim(),phone:String(f.get('phone')||'').trim(),city:String(f.get('city')||'').trim(),country:String(f.get('country')||'').trim(),job_title:String(f.get('job_title')||'').trim(),bio:String(f.get('bio')||'').trim()};const {data,error}=await supabase.auth.updateUser({data:patch});if(error){message($('profileMsg'),error.message,'error');return}user=data.user;updateTopbarProfile();message($('profileMsg'),'Profil enregistré.','success')};
-$('avatarFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>1048576){message($('profileMsg'),'Image JPG, PNG ou WebP de 1 Mo maximum.','error');return}const ext=file.type==='image/jpeg'?'jpg':file.type.split('/')[1],path=user.id+'/avatar.'+ext;message($('profileMsg'),'Envoi de la photo…');const {data,error}=await supabase.storage.from('avatars').upload(path,file,{upsert:true,contentType:file.type,cacheControl:'3600'});if(error){message($('profileMsg'),error.message,'error');return}const {data:pub}=supabase.storage.from('avatars').getPublicUrl(data.path);const {data:updated,error:updateError}=await supabase.auth.updateUser({data:{avatar_url:pub.publicUrl+'?v='+Date.now()}});if(updateError){message($('profileMsg'),updateError.message,'error');return}user=updated.user;renderProfile();updateTopbarProfile();message($('profileMsg'),'Photo de profil mise à jour.','success')};
-$('passwordForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),p=String(f.get('password')),q=String(f.get('confirm'));if(p!==q){message($('passwordMsg'),'Les mots de passe ne correspondent pas.','error');return}const {error}=await supabase.auth.updateUser({password:p});if(error){message($('passwordMsg'),error.message,'error');return}e.target.reset();message($('passwordMsg'),'Mot de passe mis à jour.','success')};
-$('profileLogout').onclick=()=>$('logoutBtn').click();
-
+function renderProfile(){
+ const m=user?.user_metadata||{};
+ const avatar=m.avatar_url||'', full=m.full_name||'', phone=m.phone||'', city=m.city||'', country=m.country||'', job=m.job_title||'', bio=m.bio||'';
+ const initial=(full[0]||user.email?.[0]||'B').toUpperCase();
+ $('pageContent').innerHTML=`
+ <div class="welcome"><div><h2>Mon profil personnel</h2><div class="muted">Informations personnelles de votre compte.</div></div></div>
+ <div class="profile-layout">
+  <section class="profile-card">
+   <div class="profile-head"><div class="avatar large">${avatar?'<img src="'+esc(avatar)+'" alt="Photo" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':esc(initial)}</div><div><h3>${esc(full||'Votre nom')}</h3><div class="muted small">${esc(user.email||'')}</div><label class="btn secondary" for="avatarFile">Changer la photo</label><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp" class="hidden"><div class="muted small">Image de 1 Mo maximum.</div></div></div>
+   <form id="profileForm">
+    <div class="field"><label>Nom complet</label><input name="full_name" maxlength="100" value="${esc(full)}" required></div>
+    <div class="field"><label>Téléphone</label><input name="phone" maxlength="30" value="${esc(phone)}"></div>
+    <div class="field"><label>Ville</label><input name="city" maxlength="80" value="${esc(city)}"></div>
+    <div class="field"><label>Pays</label><input name="country" maxlength="80" value="${esc(country)}"></div>
+    <div class="field"><label>Profession</label><input name="job_title" maxlength="100" value="${esc(job)}"></div>
+    <div class="field"><label>À propos</label><textarea name="bio" maxlength="500">${esc(bio)}</textarea></div>
+    <button class="btn primary" type="submit">Enregistrer mon profil</button><div id="profileMsg"></div>
+   </form>
+  </section>
+  <div>
+   <section class="profile-card"><h3>Compte</h3><div class="field"><label>E-mail</label><input value="${esc(user.email||'')}" disabled></div><div class="field"><label>Date de création</label><input value="${user.created_at?new Date(user.created_at).toLocaleDateString('fr-FR'):'—'}" disabled></div></section>
+   <section class="profile-card"><h3>Sécurité</h3><form id="passwordForm"><div class="field"><label>Nouveau mot de passe</label><input name="password" type="password" minlength="8" required></div><div class="field"><label>Confirmer</label><input name="confirm" type="password" minlength="8" required></div><button class="btn secondary" type="submit">Changer le mot de passe</button><div id="passwordMsg"></div></form></section>
+   <section class="profile-card"><h3>Session</h3><button class="btn danger full" id="profileLogout" type="button">Déconnexion</button></section>
+  </div>
+ </div>`;
+ $('profileForm').onsubmit=async e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const patch={full_name:String(f.get('full_name')).trim(),phone:String(f.get('phone')||'').trim(),city:String(f.get('city')||'').trim(),country:String(f.get('country')||'').trim(),job_title:String(f.get('job_title')||'').trim(),bio:String(f.get('bio')||'').trim()};
+  const {data,error}=await supabase.auth.updateUser({data:patch});
+  if(error){message($('profileMsg'),error.message,'error');return}
+  user=data.user;updateTopbarProfile();message($('profileMsg'),'Profil enregistré.','success');
+ };
+ $('avatarFile').onchange=async e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>1048576){message($('profileMsg'),'Image JPG, PNG ou WebP de 1 Mo maximum.','error');return}
+  const ext=file.type==='image/jpeg'?'jpg':file.type.split('/')[1],path=user.id+'/avatar.'+ext;
+  message($('profileMsg'),'Envoi de la photo…');
+  const {data,error}=await supabase.storage.from('avatars').upload(path,file,{upsert:true,contentType:file.type,cacheControl:'3600'});
+  if(error){message($('profileMsg'),error.message,'error');return}
+  const {data:pub}=supabase.storage.from('avatars').getPublicUrl(data.path);
+  const {data:updated,error:updateError}=await supabase.auth.updateUser({data:{avatar_url:pub.publicUrl+'?v='+Date.now()}});
+  if(updateError){message($('profileMsg'),updateError.message,'error');return}
+  user=updated.user;renderProfile();updateTopbarProfile();
+ };
+ $('passwordForm').onsubmit=async e=>{
+  e.preventDefault();const f=new FormData(e.target),p=String(f.get('password')),q=String(f.get('confirm'));
+  if(p!==q){message($('passwordMsg'),'Les mots de passe ne correspondent pas.','error');return}
+  const {error}=await supabase.auth.updateUser({password:p});
+  if(error){message($('passwordMsg'),error.message,'error');return}
+  e.target.reset();message($('passwordMsg'),'Mot de passe mis à jour.','success');
+ };
+ $('profileLogout').onclick=()=>$('logoutBtn').click();
+}
 function tableOrders(rows){return `<div class="table-wrap"><table><thead><tr><th>Client</th><th>Montant</th><th>Statut</th><th>Date</th></tr></thead><tbody>${rows.map(o=>`<tr><td>${esc(o.customer_name)}</td><td>${money(o.subtotal)}</td><td><span class="pill">${esc(o.status)}</span></td><td>${new Date(o.created_at).toLocaleDateString('fr-FR')}</td></tr>`).join('')}</tbody></table></div>`}
 function renderProducts(){$('pageContent').innerHTML=`<div class="welcome"><div><h2>Vos produits</h2><div class="muted">Gérez votre catalogue et vos stocks.</div></div><button class="btn primary" onclick="window.openModal('product')">＋ Nouveau produit</button></div><section class="panel">${products.length?`<div class="table-wrap"><table><thead><tr><th>Produit</th><th>Prix</th><th>Stock</th><th>État</th><th></th></tr></thead><tbody>${products.map(p=>`<tr><td><b>${esc(p.name)}</b><div class="muted">${esc(p.sku||p.description||'')}</div></td><td>${money(p.price)}</td><td>${p.stock_quantity??0}</td><td><span class="pill">${p.is_active?'Actif':'Masqué'}</span></td><td><button class="btn danger" onclick="window.removeRow('products','${p.id}')">Supprimer</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Votre catalogue est vide. Ajoutez un produit pour commencer.</div>'}</section>`}
 function renderOrders(){$('pageContent').innerHTML=`<div class="welcome"><div><h2>Commandes</h2><div class="muted">Enregistrez les ventes et suivez leur statut.</div></div><button class="btn primary" onclick="window.openModal('order')">＋ Nouvelle commande</button></div><section class="panel">${orders.length?tableOrders(orders):'<div class="empty">Aucune commande enregistrée.</div>'}</section>`}
