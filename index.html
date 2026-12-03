@@ -233,6 +233,32 @@ footer{border-color:#e0e3df;color:#788286}.footer-inner strong{color:#34464b}
 .site-page-small{font-size:12px!important;color:#71818a!important}
 @media(max-width:650px){.site-page-body{padding:35px 17px 60px}.site-page-section{padding:22px 18px}.site-page-columns{grid-template-columns:1fr}.site-page-lead{font-size:15px}}
 
+
+/* BRYAN TECH FEATURED PROMOTIONAL FLYER */
+.promo-flyer{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:clamp(26px,5vw,54px);border:1px solid #57e1e85c;border-radius:22px;background:radial-gradient(ellipse at 85% 15%,#5c79ff35,transparent 42%),linear-gradient(125deg,#142b3d,#0b1422 72%);box-shadow:0 25px 70px #0005}
+.promo-flyer:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #57e1e82b;border-radius:50%;right:12%;top:-145px;box-shadow:0 0 0 28px #57e1e809,0 0 0 58px #57e1e806}
+.promo-copy,.promo-art{position:relative;z-index:1}
+.promo-kicker{display:inline-flex;padding:7px 11px;border:1px solid #57e1e84a;border-radius:30px;color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.promo-copy h2{font:800 clamp(34px,5vw,58px)/1.02 Manrope,sans-serif;letter-spacing:-.055em;margin:19px 0 14px}
+.promo-copy h2 em{font-style:normal;color:var(--cyan)}
+.promo-copy>p{max-width:520px;color:#b1bfd0;font-size:14px;line-height:1.8}
+.promo-list{display:grid;grid-template-columns:1fr 1fr;gap:11px 18px;margin:24px 0;color:#e4edf6;font-size:12px}
+.promo-list span:before{content:"✓";color:var(--cyan);font-weight:900;margin-right:9px}
+.promo-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.promo-art{min-height:310px;display:grid;place-items:center}
+.promo-poster{width:min(100%,340px);min-height:340px;padding:28px;position:relative;overflow:hidden;border-radius:17px;background:linear-gradient(145deg,#d8f5ed,#a4d6d1 58%,#759fb1);color:#092632;box-shadow:0 25px 55px #0008;transform:rotate(2deg)}
+.promo-poster:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #0b526344;border-radius:50%;right:-95px;bottom:-85px;box-shadow:0 0 0 22px #0b526310,0 0 0 46px #0b52630a}
+.promo-poster .poster-brand{font:800 13px Manrope;letter-spacing:.2em}
+.promo-poster .poster-mark{display:inline-grid;place-items:center;width:31px;height:31px;margin-right:8px;border-radius:9px;background:#0b3442;color:#73eee4}
+.promo-poster h3{font:800 clamp(34px,4vw,48px)/.96 Manrope;letter-spacing:-.06em;margin:40px 0 12px;max-width:260px}
+.promo-poster h3 span{color:#087c83}
+.promo-poster p{font-size:12px;line-height:1.6;max-width:230px;color:#21444c}
+.poster-services{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px}
+.poster-services span{padding:6px 9px;border:1px solid #174c5055;border-radius:20px;font-size:9px;font-weight:700}
+.poster-contact{position:absolute;left:28px;right:28px;bottom:25px;padding-top:13px;border-top:1px solid #174c5044;font-size:10px;font-weight:800;letter-spacing:.03em}
+@media(max-width:760px){.promo-flyer{grid-template-columns:1fr}.promo-art{min-height:300px}.promo-poster{min-height:320px}.promo-list{font-size:11px}}
+@media(max-width:390px){.promo-list{grid-template-columns:1fr}.promo-copy h2{font-size:38px}}
+
 </style>
 </head>
 <body>
@@ -265,6 +291,25 @@ footer{border-color:#e0e3df;color:#788286}.footer-inner strong{color:#34464b}
 <article class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=82" alt="Fresh produce for a retail campaign" loading="lazy"><h3>Digital Marketing</h3><p>Content direction, campaign support and marketing messages designed to reach the right audience.</p><span class="number">02 / VISIBILITY</span></article>
 <article class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=82" alt="Beauty products arranged for an online catalogue" loading="lazy"><h3>WhatsApp Business</h3><p>Business profile setup, product catalogues, greeting messages and a cleaner customer experience.</p><span class="number">03 / CONNECTION</span></article>
 <article class="service"><img class="service-photo" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80" alt="Professional desk with computer and laptop" loading="lazy"><h3>Web & Digital Solutions</h3><p>Modern landing pages and digital business profiles that present your offer clearly on every screen.</p><span class="number">04 / TECHNOLOGY</span></article>
+</div></div></section>
+
+
+<section class="content" id="promo"><div class="container">
+<div class="promo-flyer">
+<div class="promo-copy">
+<span class="promo-kicker">BRYAN TECH · DIGITAL SERVICES</span>
+<h2>Your brand.<br><em>Better presented.</em></h2>
+<p>Make a stronger first impression with clear, practical digital materials for your business. Tell us what you need and request a tailored quotation.</p>
+<div class="promo-list"><span>Promotional flyers</span><span>Product visuals</span><span>Social media designs</span><span>Website & landing pages</span><span>Brand identity materials</span><span>WhatsApp Business support</span></div>
+<div class="promo-actions"><a class="btn btn-primary" href="https://wa.me/2290155072526?text=Hello%20BRYAN%20TECH%2C%20I%20would%20like%20to%20discuss%20a%20project.">Discuss your project ↗</a><a class="btn btn-ghost" href="mailto:bryanbill2004@gmail.com">Send an email</a></div>
+</div>
+<div class="promo-art"><div class="promo-poster">
+<div class="poster-brand"><span class="poster-mark">B.</span> BRYAN TECH</div>
+<h3>MAKE YOUR<br>BUSINESS <span>STAND OUT.</span></h3>
+<p>Creative visuals and useful digital solutions to help your business communicate with confidence.</p>
+<div class="poster-services"><span>DESIGN</span><span>BRANDING</span><span>WEB</span><span>CONTENT</span></div>
+<div class="poster-contact">BENIN · WORKING WORLDWIDE<br>+229 01 55 07 25 26</div>
+</div></div>
 </div></div></section>
 
 
