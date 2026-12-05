@@ -25,6 +25,23 @@ section{padding:68px 0}.section-head{max-width:700px;margin:0 auto 34px;text-ali
 @media(max-width:780px){nav{padding:12px 16px}.navlinks{gap:10px;font-size:10px}.navlinks a:nth-child(3){display:none}.navlinks .btn{padding:9px 11px}.wrap{padding:0 17px}.hero{padding:48px 0}.hero-grid,.detail-grid{grid-template-columns:1fr;gap:27px}.hero-art,.hero-art img{height:280px;min-height:280px}.portfolio,.product-grid{grid-template-columns:1fr}.work img{height:220px}.stats{grid-template-columns:1fr}.detail-grid img{height:250px}section{padding:49px 0}.dashboard{margin:25px 12px;padding:18px}.meta{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.navlinks a:nth-child(2){display:none}.brand{font-size:19px}}
 </style>
+<style id="site-motion-enhancement">
+/* Animations de présentation fluides */
+@keyframes aurivexaRise{from{opacity:.45;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes aurivexaFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes aurivexaZoom{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.hero h1,.hero .lead,.section-head,.work,.product{animation:aurivexaRise .75s both}
+.work:nth-child(2),.product:nth-child(2){animation-delay:.1s}.work:nth-child(3),.product:nth-child(3){animation-delay:.18s}
+.hero-art img{animation:aurivexaZoom 12s ease-in-out infinite;will-change:transform}
+.work,.product{transition:transform .28s ease,box-shadow .28s ease}
+.work:active,.product:active{transform:scale(.985)}
+.work img{transition:transform .65s ease}
+.work:hover img{transform:scale(1.045)}
+button,a{transition:transform .2s ease,filter .2s ease}
+button:active,a:active{filter:brightness(.94)}
+.page.active{animation:aurivexaRise .35s ease both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 <div class="notice">AURIVEXA · CONCEPT INDÉPENDANT EN PHASE DE CONCEPTION</div>
