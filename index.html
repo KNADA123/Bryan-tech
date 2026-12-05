@@ -311,6 +311,24 @@ footer{border-color:#e0e3df;color:#788286}.footer-inner strong{color:#34464b}
   }
 }
 </script>
+<style id="site-motion-enhancement">
+/* Mouvement discret des éléments visuels */
+@keyframes bryanRise{from{opacity:.45;translate:0 15px}to{opacity:1;translate:0 0}}
+@keyframes bryanFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes bryanPulse{0%,100%{box-shadow:0 10px 30px #0000}50%{box-shadow:0 14px 34px #456bff30}}
+.hero h1,.hero-copy,.section-head,.service,.project-card,.price-card{animation:bryanRise .75s both}
+.service:nth-child(2),.project-card:nth-child(2){animation-delay:.10s}
+.service:nth-child(3),.project-card:nth-child(3){animation-delay:.18s}
+.float-card{animation:bryanFloat 5s ease-in-out infinite}
+.visual{animation:bryanPulse 5s ease-in-out infinite}
+.project-card,.service,.price-card{transition:transform .28s ease,box-shadow .28s ease}
+.project-card:active,.service:active,.price-card:active{transform:scale(.99)}
+.project-art>img{transition:transform .7s ease}
+.project-card:hover .project-art>img{transform:scale(1.045)}
+button,a{transition:transform .2s ease,filter .2s ease}
+button:active,a:active{filter:brightness(.94)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 <div class="topline"></div>
