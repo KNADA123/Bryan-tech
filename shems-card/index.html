@@ -89,315 +89,43 @@ body{font-family:'Rajdhani',sans-serif;font-size:17px;background:radial-gradient
 .card h3{letter-spacing:.025em}
 .card .row{margin-top:auto}
 @media(max-width:560px){.card:hover{transform:none}.hero .cover{background-position:center}}
+
+/* SHEMS CARD — gallery direction, artwork printed on each card */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;max-width:1040px;margin:0 auto}
+.card{height:auto;min-height:0;padding:18px;gap:13px;border-radius:22px;background:linear-gradient(145deg,#152849 0%,#080f21 68%,#050914 100%);box-shadow:0 24px 55px #0009, inset 0 0 0 1px #ffffff12;border:1px solid #a98c55}
+.card:before{inset:7px;border:1px solid #d9bd7b55;border-radius:16px}
+.card:after{content:"✦";font-size:18px;color:#f5d990;right:22px;top:19px}
+.card .cardtop{padding:2px 8px 0;font-size:.68rem;color:#d8e6ff}
+.card .art{height:auto;aspect-ratio:1.72/1;padding:0;margin:0;border:0;background:none;box-shadow:none;overflow:visible}
+.card .art:before,.card .art:after{display:none}
+.card-face{position:relative;width:100%;height:100%;aspect-ratio:1.72/1;overflow:hidden;border-radius:17px;border:2px solid var(--card-accent);background:#081329;box-shadow:0 15px 35px #000b,0 0 28px color-mix(in srgb,var(--card-accent),transparent 65%);isolation:isolate}
+.card-creature{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;z-index:-2;filter:saturate(1.2) contrast(1.08)}
+.face-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#020817d9 0%,#0208177a 43%,#02081718 100%),linear-gradient(0deg,#020817dd 0%,transparent 50%,#02081788 100%)}
+.face-brand{position:absolute;left:6%;top:9%;font:800 clamp(14px,2vw,22px) 'Orbitron',sans-serif;letter-spacing:.18em;color:#fff4d2;text-shadow:0 2px 10px #000}
+.face-brand span{color:var(--card-accent)}
+.face-edition{position:absolute;left:6%;top:22%;font:600 clamp(7px,1vw,10px) 'Orbitron',sans-serif;letter-spacing:.2em;color:#dbe9ff}
+.face-money{position:absolute;left:6%;bottom:15%;display:flex;align-items:center;gap:10px;padding:8px 13px;border:1px solid color-mix(in srgb,var(--card-accent),white 20%);border-radius:12px;background:linear-gradient(120deg,#071326d9,#142a4bd9);box-shadow:0 5px 22px #0008}
+.money-symbol{font:700 24px 'Cinzel',serif;color:var(--card-accent)}
+.money-label{display:block;font:600 7px 'Orbitron',sans-serif;letter-spacing:.12em;color:#d4e2f5}
+.face-money strong{font:800 clamp(13px,1.7vw,19px) 'Orbitron',sans-serif;color:#fff1bd;white-space:nowrap}
+.face-bottom{position:absolute;left:6%;right:6%;bottom:5%;display:flex;justify-content:space-between;font:600 7px 'Orbitron',sans-serif;letter-spacing:.17em;color:#d8e7fb}
+.card h3{font-size:1.3rem;margin:0 5px;color:#fff0c8}
+.card p{min-height:0;margin:0 5px;color:#d0dced;font-size:.95rem}
+.card .row{margin:0 5px;padding-top:10px;border-top:1px solid #ffffff24}
+.card .price{font-size:1.25rem}
+.card-mark{font:600 .65rem 'Orbitron',sans-serif;letter-spacing:.12em;color:#d9c18a}
+.hero .cover{min-height:310px}
+.hero .cover:after{content:"SHEMS CARD  /  PRIVATE COLLECTION"}
+footer{font-family:'Orbitron',sans-serif;letter-spacing:.12em;text-align:center;color:#d7c28f}
+.footer-dot{color:#f6d58a;padding:0 8px}
+.note{max-width:1040px;margin:28px auto 0}
+.steps{max-width:1000px;margin:auto}
+@media(max-width:700px){.grid{grid-template-columns:1fr;gap:22px}.card{padding:13px}.card .art{aspect-ratio:1.65/1}.face-brand{font-size:17px}.face-money{gap:7px;padding:6px 9px}.money-symbol{font-size:20px}.money-label{font-size:6px}.face-money strong{font-size:14px}}
 </style></head><body>
 <header><div class="wrap nav"><a class="logo" href="#">SHEMS <span>CARD</span></a><nav><a href="#collection">Collection</a><a href="#avantages">Univers</a><a href="#contact">Contact</a></nav></div></header>
-<main><section class="hero"><div class="wrap"><div class="heroGrid"><div><div class="eyebrow">Une collection de cartes financières futuristes</div><h1>Entrez dans l’univers <span class="gold">SHEMS CARD.</span></h1><p>Huit cartes financières futuristes, huit univers de prestige. Découvrez les créations et demandez le dossier détaillé de la formule qui vous intéresse.</p><a class="btn" href="#collection">Explorer la collection ✦</a><a class="btn ghost" href="#contact">Demander les informations</a></div><div class="cover"><svg class="coverArt" viewBox="0 0 700 420" role="img" aria-label="Illustration fantastique SHEMS CARD avec lion solaire, dragon bleu et carte noire dorée"><defs><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff3a8"/><stop offset=".45" stop-color="#e4a92e"/><stop offset="1" stop-color="#fff0a0"/></linearGradient><linearGradient id="blue" x2="1" y2="1"><stop stop-color="#b7f5ff"/><stop offset=".5" stop-color="#168cff"/><stop offset="1" stop-color="#111a64"/></linearGradient><linearGradient id="black" x2="1" y2="1"><stop stop-color="#34466a"/><stop offset=".5" stop-color="#080d1d"/><stop offset="1" stop-color="#26334d"/></linearGradient></defs><circle cx="350" cy="205" r="155" fill="#147aff" opacity=".12"/><g transform="translate(80 50)"><path d="M90 30 110 0 135 32 165 10 175 50 215 42 200 82 230 105 190 120 210 155 170 150 150 190 125 160 95 190 82 150 42 160 62 120 20 100 60 75 45 42Z" fill="url(#gold)" opacity=".9"/><path d="M85 73 Q120 35 165 70 L185 120 160 165 115 170 75 130Z" fill="#b86a24" stroke="#ffe49a" stroke-width="5"/><path d="M105 105 125 96 135 112 120 121ZM155 105 175 96 165 121Z" fill="#101a32"/><path d="M128 139 151 139 139 153Z" fill="#fff0b0"/><path d="M92 75 65 45 75 100M174 73 204 43 190 105" fill="#d88d2c" stroke="#ffe49a" stroke-width="5"/></g><g transform="translate(470 28)"><path d="M70 40 Q135 -5 180 50 L215 35 194 85 230 110 190 130 206 170 165 155 130 190 108 150 70 166 85 125 40 110 78 85Z" fill="url(#blue)" stroke="#a6f2ff" stroke-width="4"/><path d="M95 78 120 63 138 84 118 96ZM165 80 188 66 194 92 173 101Z" fill="#06152d"/><path d="M120 125 176 120 148 145Z" fill="#d9faff"/><path d="M78 58 40 8 105 35M190 65 240 20 215 90" fill="#167bdc" stroke="#9deaff" stroke-width="5"/></g><g transform="translate(205 205) rotate(-8 150 90)"><rect x="0" y="0" width="330" height="190" rx="22" fill="url(#black)" stroke="url(#gold)" stroke-width="4"/><path d="M20 20 Q165 90 310 20" fill="none" stroke="#fff" opacity=".14" stroke-width="3"/><text x="25" y="43" fill="#ffe08a" font-size="22" font-weight="900" letter-spacing="3">SHEMS CARD</text><rect x="28" y="68" width="48" height="37" rx="7" fill="url(#gold)"/><path d="M52 68V105M28 86H76" stroke="#916522" stroke-width="2"/><text x="27" y="145" fill="#f5e9c5" font-size="18" letter-spacing="4">••••  ••••  2048</text><text x="28" y="170" fill="#d5dced" font-size="10" letter-spacing="2">COLLECTION FANTASY</text><circle cx="277" cy="145" r="22" fill="#d7a22f" opacity=".9"/><circle cx="299" cy="145" r="22" fill="#39b7ef" opacity=".75"/></g><path d="M30 370 Q340 310 665 375" fill="none" stroke="#ffd15b" stroke-width="2" opacity=".65"/></svg></div></div><div class="features" id="avantages"><div><b>✦ 8 univers</b>Identités visuelles distinctes</div><div><b>◈ Finitions</b>Cartes métal & holographiques</div><div><b>◎ Dossier</b>Informations sur demande</div><div><b>✧ Transparence</b>Conditions à examiner</div></div></div></section>
+<main><section class="hero"><div class="wrap"><div class="heroGrid"><div><div class="eyebrow">Une collection de cartes financières futuristes</div><h1>Entrez dans l’univers <span class="gold">SHEMS CARD.</span></h1><p>Une collection de cartes de prestige, conçues comme des pièces visuelles uniques. Découvrez les créations et demandez le dossier détaillé de la formule qui vous intéresse.</p><a class="btn" href="#collection">Explorer la collection ✦</a><a class="btn ghost" href="#contact">Demander les informations</a></div><div class="cover"><svg class="coverArt" viewBox="0 0 700 420" role="img" aria-label="Illustration fantastique SHEMS CARD avec lion solaire, dragon bleu et carte noire dorée"><defs><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff3a8"/><stop offset=".45" stop-color="#e4a92e"/><stop offset="1" stop-color="#fff0a0"/></linearGradient><linearGradient id="blue" x2="1" y2="1"><stop stop-color="#b7f5ff"/><stop offset=".5" stop-color="#168cff"/><stop offset="1" stop-color="#111a64"/></linearGradient><linearGradient id="black" x2="1" y2="1"><stop stop-color="#34466a"/><stop offset=".5" stop-color="#080d1d"/><stop offset="1" stop-color="#26334d"/></linearGradient></defs><circle cx="350" cy="205" r="155" fill="#147aff" opacity=".12"/><g transform="translate(80 50)"><path d="M90 30 110 0 135 32 165 10 175 50 215 42 200 82 230 105 190 120 210 155 170 150 150 190 125 160 95 190 82 150 42 160 62 120 20 100 60 75 45 42Z" fill="url(#gold)" opacity=".9"/><path d="M85 73 Q120 35 165 70 L185 120 160 165 115 170 75 130Z" fill="#b86a24" stroke="#ffe49a" stroke-width="5"/><path d="M105 105 125 96 135 112 120 121ZM155 105 175 96 165 121Z" fill="#101a32"/><path d="M128 139 151 139 139 153Z" fill="#fff0b0"/><path d="M92 75 65 45 75 100M174 73 204 43 190 105" fill="#d88d2c" stroke="#ffe49a" stroke-width="5"/></g><g transform="translate(470 28)"><path d="M70 40 Q135 -5 180 50 L215 35 194 85 230 110 190 130 206 170 165 155 130 190 108 150 70 166 85 125 40 110 78 85Z" fill="url(#blue)" stroke="#a6f2ff" stroke-width="4"/><path d="M95 78 120 63 138 84 118 96ZM165 80 188 66 194 92 173 101Z" fill="#06152d"/><path d="M120 125 176 120 148 145Z" fill="#d9faff"/><path d="M78 58 40 8 105 35M190 65 240 20 215 90" fill="#167bdc" stroke="#9deaff" stroke-width="5"/></g><g transform="translate(205 205) rotate(-8 150 90)"><rect x="0" y="0" width="330" height="190" rx="22" fill="url(#black)" stroke="url(#gold)" stroke-width="4"/><path d="M20 20 Q165 90 310 20" fill="none" stroke="#fff" opacity=".14" stroke-width="3"/><text x="25" y="43" fill="#ffe08a" font-size="22" font-weight="900" letter-spacing="3">SHEMS CARD</text><rect x="28" y="68" width="48" height="37" rx="7" fill="url(#gold)"/><path d="M52 68V105M28 86H76" stroke="#916522" stroke-width="2"/><text x="27" y="145" fill="#f5e9c5" font-size="18" letter-spacing="4">••••  ••••  2048</text><text x="28" y="170" fill="#d5dced" font-size="10" letter-spacing="2">COLLECTION FANTASY</text><circle cx="277" cy="145" r="22" fill="#d7a22f" opacity=".9"/><circle cx="299" cy="145" r="22" fill="#39b7ef" opacity=".75"/></g><path d="M30 370 Q340 310 665 375" fill="none" stroke="#ffd15b" stroke-width="2" opacity=".65"/></svg></div></div><div class="features" id="avantages"><div><b>✦ 8 univers</b>Identités visuelles distinctes</div><div><b>◈ Finitions</b>Design de collection</div><div><b>◎ Dossier</b>Informations sur demande</div><div><b>✧ Transparence</b>Conditions à examiner</div></div></div></section>
 <section id="collection"><div class="wrap"><div class="head"><div class="eyebrow">La galerie SHEMS CARD</div><h2>Choisissez votre univers</h2><p class="muted">Chaque carte possède son identité graphique et sa description. Les caractéristiques réelles sont précisées dans le dossier correspondant.</p></div><div class="grid">
-<article class="card" style="--accent:#55caff"><div class="cardtop"><span>ÉDITION 01</span><span>SHEMS ✦</span></div><div class="art"><svg class="shems-art" viewBox="0 0 700 400" role="img" aria-label="Carte SHEMS AURUM futuriste avec argent, puce dorée et billets" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="bg0" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7a4218"/><stop offset=".55" stop-color="#071329"/><stop offset="1" stop-color="#f4c96a"/></linearGradient>
- <linearGradient id="metal0" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b5"/><stop offset=".32" stop-color="#f4c96a"/><stop offset=".68" stop-color="#8a642c"/><stop offset="1" stop-color="#fff1b5"/></linearGradient>
- <linearGradient id="cash0" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9af0c2"/><stop offset=".5" stop-color="#1b956e"/><stop offset="1" stop-color="#0d503f"/></linearGradient>
- <filter id="shadow0" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
-</defs>
-<rect width="700" height="400" rx="22" fill="url(#bg0)"/>
-<path d="M0 320 700 70M-20 370 650 130M80 400 700 180" stroke="#f4c96a" opacity=".22" stroke-width="2"/>
-<circle cx="570" cy="105" r="125" fill="#f4c96a" opacity=".12"/><circle cx="570" cy="105" r="88" fill="none" stroke="#fff1b5" opacity=".45" stroke-width="2"/>
-<!-- banknotes -->
-<g transform="translate(420 235) rotate(-13)" opacity=".94">
- <rect x="0" y="0" width="220" height="112" rx="9" fill="url(#cash0)" stroke="#c4ffdf" stroke-width="3"/>
- <rect x="10" y="10" width="200" height="92" rx="5" fill="none" stroke="#c4ffdf" stroke-width="2" opacity=".7"/>
- <circle cx="110" cy="56" r="34" fill="none" stroke="#d6ffe9" stroke-width="3" opacity=".7"/>
- <text x="110" y="67" text-anchor="middle" fill="#e6fff1" font-family="Arial" font-size="34" font-weight="bold">€</text>
- <text x="20" y="31" fill="#e6fff1" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CASH</text>
- <text x="174" y="91" fill="#e6fff1" font-family="Arial" font-size="13">100</text>
-</g>
-<!-- coins -->
-<g transform="translate(555 55)"><ellipse cx="0" cy="0" rx="39" ry="12" fill="#000" opacity=".35" filter="url(#shadow0)"/><circle cx="0" cy="-6" r="31" fill="url(#metal0)" stroke="#fff1b5" stroke-width="3"/><circle cx="0" cy="-6" r="22" fill="none" stroke="#fff4c9" stroke-width="2" opacity=".8"/><text x="0" y="5" text-anchor="middle" fill="#513712" font-family="Arial" font-size="26" font-weight="bold">€</text></g>
-<!-- main premium payment card -->
-<g transform="translate(65 58) rotate(-7 245 135)">
- <rect x="10" y="18" width="485" height="286" rx="26" fill="#000" opacity=".55" filter="url(#shadow0)"/>
- <rect x="0" y="0" width="485" height="286" rx="24" fill="#101a31" stroke="url(#metal0)" stroke-width="5"/>
- <rect x="10" y="10" width="465" height="266" rx="18" fill="url(#bg0)" opacity=".72"/>
- <path d="M20 225 Q190 115 465 35M20 260 Q240 130 465 75" fill="none" stroke="#f4c96a" stroke-width="2" opacity=".45"/>
- <path d="M18 18 H465 V268 H18Z" fill="none" stroke="#fff1b5" stroke-width="1.5" opacity=".4"/>
- <text x="32" y="52" fill="#fff1b5" font-family="Arial,sans-serif" font-size="24" font-weight="bold" letter-spacing="6">SHEMS</text>
- <text x="34" y="75" fill="#dceaff" font-family="Arial,sans-serif" font-size="10" letter-spacing="4">FUTURE FINANCE</text>
- <rect x="34" y="112" width="68" height="52" rx="8" fill="url(#metal0)" stroke="#fff2c0" stroke-width="2"/>
- <path d="M57 112V164M80 112V164M34 138H102" stroke="#76521f" stroke-width="2"/>
- <path d="M126 120 Q150 105 174 120 T222 120" fill="none" stroke="#fff1b5" stroke-width="3" opacity=".65"/>
- <text x="34" y="207" fill="#f7f2df" font-family="Arial,sans-serif" font-size="21" letter-spacing="5">••••  ••••  ••••  0001</text>
- <text x="34" y="246" fill="#fff1b5" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">AURUM  /  EDITION 01</text>
- <g transform="translate(393 204)" fill="none" stroke="#fff1b5" stroke-width="4" opacity=".9"><path d="M0 0q25 22 0 44M15 -8q35 30 0 60M30 -16q45 38 0 76"/></g>
-</g>
-<text x="665" y="375" text-anchor="end" fill="#fff1b5" opacity=".8" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CARD COLLECTION</text>
-</svg></div><h3>L’Éclaireur</h3><p>Un lion solaire stylisé, symbole d’audace et de premier départ.</p><div class="row"><span class="price">300 €</span><a class="btn smallbtn" href="#contact">Voir le dossier →</a></div></article><article class="card" style="--accent:#b9d9f5"><div class="cardtop"><span>ÉDITION 02</span><span>SHEMS ✦</span></div><div class="art"><svg class="shems-art" viewBox="0 0 700 400" role="img" aria-label="Carte SHEMS GLACIER futuriste avec argent, puce dorée et billets" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#164b88"/><stop offset=".55" stop-color="#071329"/><stop offset="1" stop-color="#b9e9ff"/></linearGradient>
- <linearGradient id="metal1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eafaff"/><stop offset=".32" stop-color="#b9e9ff"/><stop offset=".68" stop-color="#8a642c"/><stop offset="1" stop-color="#eafaff"/></linearGradient>
- <linearGradient id="cash1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9af0c2"/><stop offset=".5" stop-color="#1b956e"/><stop offset="1" stop-color="#0d503f"/></linearGradient>
- <filter id="shadow1" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
-</defs>
-<rect width="700" height="400" rx="22" fill="url(#bg1)"/>
-<path d="M0 320 700 70M-20 370 650 130M80 400 700 180" stroke="#b9e9ff" opacity=".22" stroke-width="2"/>
-<circle cx="570" cy="105" r="125" fill="#b9e9ff" opacity=".12"/><circle cx="570" cy="105" r="88" fill="none" stroke="#eafaff" opacity=".45" stroke-width="2"/>
-<!-- banknotes -->
-<g transform="translate(420 235) rotate(-13)" opacity=".94">
- <rect x="0" y="0" width="220" height="112" rx="9" fill="url(#cash1)" stroke="#c4ffdf" stroke-width="3"/>
- <rect x="10" y="10" width="200" height="92" rx="5" fill="none" stroke="#c4ffdf" stroke-width="2" opacity=".7"/>
- <circle cx="110" cy="56" r="34" fill="none" stroke="#d6ffe9" stroke-width="3" opacity=".7"/>
- <text x="110" y="67" text-anchor="middle" fill="#e6fff1" font-family="Arial" font-size="34" font-weight="bold">€</text>
- <text x="20" y="31" fill="#e6fff1" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CASH</text>
- <text x="174" y="91" fill="#e6fff1" font-family="Arial" font-size="13">100</text>
-</g>
-<!-- coins -->
-<g transform="translate(555 55)"><ellipse cx="0" cy="0" rx="39" ry="12" fill="#000" opacity=".35" filter="url(#shadow1)"/><circle cx="0" cy="-6" r="31" fill="url(#metal1)" stroke="#eafaff" stroke-width="3"/><circle cx="0" cy="-6" r="22" fill="none" stroke="#fff4c9" stroke-width="2" opacity=".8"/><text x="0" y="5" text-anchor="middle" fill="#513712" font-family="Arial" font-size="26" font-weight="bold">€</text></g>
-<!-- main premium payment card -->
-<g transform="translate(65 58) rotate(-7 245 135)">
- <rect x="10" y="18" width="485" height="286" rx="26" fill="#000" opacity=".55" filter="url(#shadow1)"/>
- <rect x="0" y="0" width="485" height="286" rx="24" fill="#101a31" stroke="url(#metal1)" stroke-width="5"/>
- <rect x="10" y="10" width="465" height="266" rx="18" fill="url(#bg1)" opacity=".72"/>
- <path d="M20 225 Q190 115 465 35M20 260 Q240 130 465 75" fill="none" stroke="#b9e9ff" stroke-width="2" opacity=".45"/>
- <path d="M18 18 H465 V268 H18Z" fill="none" stroke="#eafaff" stroke-width="1.5" opacity=".4"/>
- <text x="32" y="52" fill="#eafaff" font-family="Arial,sans-serif" font-size="24" font-weight="bold" letter-spacing="6">SHEMS</text>
- <text x="34" y="75" fill="#dceaff" font-family="Arial,sans-serif" font-size="10" letter-spacing="4">FUTURE FINANCE</text>
- <rect x="34" y="112" width="68" height="52" rx="8" fill="url(#metal1)" stroke="#fff2c0" stroke-width="2"/>
- <path d="M57 112V164M80 112V164M34 138H102" stroke="#76521f" stroke-width="2"/>
- <path d="M126 120 Q150 105 174 120 T222 120" fill="none" stroke="#eafaff" stroke-width="3" opacity=".65"/>
- <text x="34" y="207" fill="#f7f2df" font-family="Arial,sans-serif" font-size="21" letter-spacing="5">••••  ••••  ••••  0002</text>
- <text x="34" y="246" fill="#eafaff" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">GLACIER  /  EDITION 02</text>
- <g transform="translate(393 204)" fill="none" stroke="#eafaff" stroke-width="4" opacity=".9"><path d="M0 0q25 22 0 44M15 -8q35 30 0 60M30 -16q45 38 0 76"/></g>
-</g>
-<text x="665" y="375" text-anchor="end" fill="#eafaff" opacity=".8" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CARD COLLECTION</text>
-</svg></div><h3>Le Gardien des glaces</h3><p>Un dragon de cristal dans des reflets argentés et polaires.</p><div class="row"><span class="price">400 €</span><a class="btn smallbtn" href="#contact">Voir le dossier →</a></div></article><article class="card" style="--accent:#ffc64a"><div class="cardtop"><span>ÉDITION 03</span><span>SHEMS ✦</span></div><div class="art"><svg class="shems-art" viewBox="0 0 700 400" role="img" aria-label="Carte SHEMS SOLAR futuriste avec argent, puce dorée et billets" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b5b10"/><stop offset=".55" stop-color="#071329"/><stop offset="1" stop-color="#ffdf78"/></linearGradient>
- <linearGradient id="metal2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7c9"/><stop offset=".32" stop-color="#ffdf78"/><stop offset=".68" stop-color="#8a642c"/><stop offset="1" stop-color="#fff7c9"/></linearGradient>
- <linearGradient id="cash2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9af0c2"/><stop offset=".5" stop-color="#1b956e"/><stop offset="1" stop-color="#0d503f"/></linearGradient>
- <filter id="shadow2" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
-</defs>
-<rect width="700" height="400" rx="22" fill="url(#bg2)"/>
-<path d="M0 320 700 70M-20 370 650 130M80 400 700 180" stroke="#ffdf78" opacity=".22" stroke-width="2"/>
-<circle cx="570" cy="105" r="125" fill="#ffdf78" opacity=".12"/><circle cx="570" cy="105" r="88" fill="none" stroke="#fff7c9" opacity=".45" stroke-width="2"/>
-<!-- banknotes -->
-<g transform="translate(420 235) rotate(-13)" opacity=".94">
- <rect x="0" y="0" width="220" height="112" rx="9" fill="url(#cash2)" stroke="#c4ffdf" stroke-width="3"/>
- <rect x="10" y="10" width="200" height="92" rx="5" fill="none" stroke="#c4ffdf" stroke-width="2" opacity=".7"/>
- <circle cx="110" cy="56" r="34" fill="none" stroke="#d6ffe9" stroke-width="3" opacity=".7"/>
- <text x="110" y="67" text-anchor="middle" fill="#e6fff1" font-family="Arial" font-size="34" font-weight="bold">€</text>
- <text x="20" y="31" fill="#e6fff1" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CASH</text>
- <text x="174" y="91" fill="#e6fff1" font-family="Arial" font-size="13">100</text>
-</g>
-<!-- coins -->
-<g transform="translate(555 55)"><ellipse cx="0" cy="0" rx="39" ry="12" fill="#000" opacity=".35" filter="url(#shadow2)"/><circle cx="0" cy="-6" r="31" fill="url(#metal2)" stroke="#fff7c9" stroke-width="3"/><circle cx="0" cy="-6" r="22" fill="none" stroke="#fff4c9" stroke-width="2" opacity=".8"/><text x="0" y="5" text-anchor="middle" fill="#513712" font-family="Arial" font-size="26" font-weight="bold">€</text></g>
-<!-- main premium payment card -->
-<g transform="translate(65 58) rotate(-7 245 135)">
- <rect x="10" y="18" width="485" height="286" rx="26" fill="#000" opacity=".55" filter="url(#shadow2)"/>
- <rect x="0" y="0" width="485" height="286" rx="24" fill="#101a31" stroke="url(#metal2)" stroke-width="5"/>
- <rect x="10" y="10" width="465" height="266" rx="18" fill="url(#bg2)" opacity=".72"/>
- <path d="M20 225 Q190 115 465 35M20 260 Q240 130 465 75" fill="none" stroke="#ffdf78" stroke-width="2" opacity=".45"/>
- <path d="M18 18 H465 V268 H18Z" fill="none" stroke="#fff7c9" stroke-width="1.5" opacity=".4"/>
- <text x="32" y="52" fill="#fff7c9" font-family="Arial,sans-serif" font-size="24" font-weight="bold" letter-spacing="6">SHEMS</text>
- <text x="34" y="75" fill="#dceaff" font-family="Arial,sans-serif" font-size="10" letter-spacing="4">FUTURE FINANCE</text>
- <rect x="34" y="112" width="68" height="52" rx="8" fill="url(#metal2)" stroke="#fff2c0" stroke-width="2"/>
- <path d="M57 112V164M80 112V164M34 138H102" stroke="#76521f" stroke-width="2"/>
- <path d="M126 120 Q150 105 174 120 T222 120" fill="none" stroke="#fff7c9" stroke-width="3" opacity=".65"/>
- <text x="34" y="207" fill="#f7f2df" font-family="Arial,sans-serif" font-size="21" letter-spacing="5">••••  ••••  ••••  0003</text>
- <text x="34" y="246" fill="#fff7c9" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">SOLAR  /  EDITION 03</text>
- <g transform="translate(393 204)" fill="none" stroke="#fff7c9" stroke-width="4" opacity=".9"><path d="M0 0q25 22 0 44M15 -8q35 30 0 60M30 -16q45 38 0 76"/></g>
-</g>
-<text x="665" y="375" text-anchor="end" fill="#fff7c9" opacity=".8" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CARD COLLECTION</text>
-</svg></div><h3>Le Roi solaire</h3><p>Une crinière dorée et des éclats d’or pour une présence affirmée.</p><div class="row"><span class="price">500 €</span><a class="btn smallbtn" href="#contact">Voir le dossier →</a></div></article><article class="card" style="--accent:#70caff"><div class="cardtop"><span>ÉDITION 04</span><span>SHEMS ✦</span></div><div class="art"><svg class="shems-art" viewBox="0 0 700 400" role="img" aria-label="Carte SHEMS PHOENIX futuriste avec argent, puce dorée et billets" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174caa"/><stop offset=".55" stop-color="#071329"/><stop offset="1" stop-color="#78dcff"/></linearGradient>
- <linearGradient id="metal3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e3fbff"/><stop offset=".32" stop-color="#78dcff"/><stop offset=".68" stop-color="#8a642c"/><stop offset="1" stop-color="#e3fbff"/></linearGradient>
- <linearGradient id="cash3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9af0c2"/><stop offset=".5" stop-color="#1b956e"/><stop offset="1" stop-color="#0d503f"/></linearGradient>
- <filter id="shadow3" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
-</defs>
-<rect width="700" height="400" rx="22" fill="url(#bg3)"/>
-<path d="M0 320 700 70M-20 370 650 130M80 400 700 180" stroke="#78dcff" opacity=".22" stroke-width="2"/>
-<circle cx="570" cy="105" r="125" fill="#78dcff" opacity=".12"/><circle cx="570" cy="105" r="88" fill="none" stroke="#e3fbff" opacity=".45" stroke-width="2"/>
-<!-- banknotes -->
-<g transform="translate(420 235) rotate(-13)" opacity=".94">
- <rect x="0" y="0" width="220" height="112" rx="9" fill="url(#cash3)" stroke="#c4ffdf" stroke-width="3"/>
- <rect x="10" y="10" width="200" height="92" rx="5" fill="none" stroke="#c4ffdf" stroke-width="2" opacity=".7"/>
- <circle cx="110" cy="56" r="34" fill="none" stroke="#d6ffe9" stroke-width="3" opacity=".7"/>
- <text x="110" y="67" text-anchor="middle" fill="#e6fff1" font-family="Arial" font-size="34" font-weight="bold">€</text>
- <text x="20" y="31" fill="#e6fff1" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CASH</text>
- <text x="174" y="91" fill="#e6fff1" font-family="Arial" font-size="13">100</text>
-</g>
-<!-- coins -->
-<g transform="translate(555 55)"><ellipse cx="0" cy="0" rx="39" ry="12" fill="#000" opacity=".35" filter="url(#shadow3)"/><circle cx="0" cy="-6" r="31" fill="url(#metal3)" stroke="#e3fbff" stroke-width="3"/><circle cx="0" cy="-6" r="22" fill="none" stroke="#fff4c9" stroke-width="2" opacity=".8"/><text x="0" y="5" text-anchor="middle" fill="#513712" font-family="Arial" font-size="26" font-weight="bold">€</text></g>
-<!-- main premium payment card -->
-<g transform="translate(65 58) rotate(-7 245 135)">
- <rect x="10" y="18" width="485" height="286" rx="26" fill="#000" opacity=".55" filter="url(#shadow3)"/>
- <rect x="0" y="0" width="485" height="286" rx="24" fill="#101a31" stroke="url(#metal3)" stroke-width="5"/>
- <rect x="10" y="10" width="465" height="266" rx="18" fill="url(#bg3)" opacity=".72"/>
- <path d="M20 225 Q190 115 465 35M20 260 Q240 130 465 75" fill="none" stroke="#78dcff" stroke-width="2" opacity=".45"/>
- <path d="M18 18 H465 V268 H18Z" fill="none" stroke="#e3fbff" stroke-width="1.5" opacity=".4"/>
- <text x="32" y="52" fill="#e3fbff" font-family="Arial,sans-serif" font-size="24" font-weight="bold" letter-spacing="6">SHEMS</text>
- <text x="34" y="75" fill="#dceaff" font-family="Arial,sans-serif" font-size="10" letter-spacing="4">FUTURE FINANCE</text>
- <rect x="34" y="112" width="68" height="52" rx="8" fill="url(#metal3)" stroke="#fff2c0" stroke-width="2"/>
- <path d="M57 112V164M80 112V164M34 138H102" stroke="#76521f" stroke-width="2"/>
- <path d="M126 120 Q150 105 174 120 T222 120" fill="none" stroke="#e3fbff" stroke-width="3" opacity=".65"/>
- <text x="34" y="207" fill="#f7f2df" font-family="Arial,sans-serif" font-size="21" letter-spacing="5">••••  ••••  ••••  0004</text>
- <text x="34" y="246" fill="#e3fbff" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">PHOENIX  /  EDITION 04</text>
- <g transform="translate(393 204)" fill="none" stroke="#e3fbff" stroke-width="4" opacity=".9"><path d="M0 0q25 22 0 44M15 -8q35 30 0 60M30 -16q45 38 0 76"/></g>
-</g>
-<text x="665" y="375" text-anchor="end" fill="#e3fbff" opacity=".8" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CARD COLLECTION</text>
-</svg></div><h3>Le Phénix céleste</h3><p>Un oiseau mythique aux ailes bleues, entre ciel et lumière.</p><div class="row"><span class="price">600 €</span><a class="btn smallbtn" href="#contact">Voir le dossier →</a></div></article><article class="card" style="--accent:#45d9ff"><div class="cardtop"><span>ÉDITION 05</span><span>SHEMS ✦</span></div><div class="art"><svg class="shems-art" viewBox="0 0 700 400" role="img" aria-label="Carte SHEMS ABYSS futuriste avec argent, puce dorée et billets" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#082d50"/><stop offset=".55" stop-color="#071329"/><stop offset="1" stop-color="#5de1e8"/></linearGradient>
- <linearGradient id="metal4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d4ffff"/><stop offset=".32" stop-color="#5de1e8"/><stop offset=".68" stop-color="#8a642c"/><stop offset="1" stop-color="#d4ffff"/></linearGradient>
- <linearGradient id="cash4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9af0c2"/><stop offset=".5" stop-color="#1b956e"/><stop offset="1" stop-color="#0d503f"/></linearGradient>
- <filter id="shadow4" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
-</defs>
-<rect width="700" height="400" rx="22" fill="url(#bg4)"/>
-<path d="M0 320 700 70M-20 370 650 130M80 400 700 180" stroke="#5de1e8" opacity=".22" stroke-width="2"/>
-<circle cx="570" cy="105" r="125" fill="#5de1e8" opacity=".12"/><circle cx="570" cy="105" r="88" fill="none" stroke="#d4ffff" opacity=".45" stroke-width="2"/>
-<!-- banknotes -->
-<g transform="translate(420 235) rotate(-13)" opacity=".94">
- <rect x="0" y="0" width="220" height="112" rx="9" fill="url(#cash4)" stroke="#c4ffdf" stroke-width="3"/>
- <rect x="10" y="10" width="200" height="92" rx="5" fill="none" stroke="#c4ffdf" stroke-width="2" opacity=".7"/>
- <circle cx="110" cy="56" r="34" fill="none" stroke="#d6ffe9" stroke-width="3" opacity=".7"/>
- <text x="110" y="67" text-anchor="middle" fill="#e6fff1" font-family="Arial" font-size="34" font-weight="bold">€</text>
- <text x="20" y="31" fill="#e6fff1" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CASH</text>
- <text x="174" y="91" fill="#e6fff1" font-family="Arial" font-size="13">100</text>
-</g>
-<!-- coins -->
-<g transform="translate(555 55)"><ellipse cx="0" cy="0" rx="39" ry="12" fill="#000" opacity=".35" filter="url(#shadow4)"/><circle cx="0" cy="-6" r="31" fill="url(#metal4)" stroke="#d4ffff" stroke-width="3"/><circle cx="0" cy="-6" r="22" fill="none" stroke="#fff4c9" stroke-width="2" opacity=".8"/><text x="0" y="5" text-anchor="middle" fill="#513712" font-family="Arial" font-size="26" font-weight="bold">€</text></g>
-<!-- main premium payment card -->
-<g transform="translate(65 58) rotate(-7 245 135)">
- <rect x="10" y="18" width="485" height="286" rx="26" fill="#000" opacity=".55" filter="url(#shadow4)"/>
- <rect x="0" y="0" width="485" height="286" rx="24" fill="#101a31" stroke="url(#metal4)" stroke-width="5"/>
- <rect x="10" y="10" width="465" height="266" rx="18" fill="url(#bg4)" opacity=".72"/>
- <path d="M20 225 Q190 115 465 35M20 260 Q240 130 465 75" fill="none" stroke="#5de1e8" stroke-width="2" opacity=".45"/>
- <path d="M18 18 H465 V268 H18Z" fill="none" stroke="#d4ffff" stroke-width="1.5" opacity=".4"/>
- <text x="32" y="52" fill="#d4ffff" font-family="Arial,sans-serif" font-size="24" font-weight="bold" letter-spacing="6">SHEMS</text>
- <text x="34" y="75" fill="#dceaff" font-family="Arial,sans-serif" font-size="10" letter-spacing="4">FUTURE FINANCE</text>
- <rect x="34" y="112" width="68" height="52" rx="8" fill="url(#metal4)" stroke="#fff2c0" stroke-width="2"/>
- <path d="M57 112V164M80 112V164M34 138H102" stroke="#76521f" stroke-width="2"/>
- <path d="M126 120 Q150 105 174 120 T222 120" fill="none" stroke="#d4ffff" stroke-width="3" opacity=".65"/>
- <text x="34" y="207" fill="#f7f2df" font-family="Arial,sans-serif" font-size="21" letter-spacing="5">••••  ••••  ••••  0005</text>
- <text x="34" y="246" fill="#d4ffff" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">ABYSS  /  EDITION 05</text>
- <g transform="translate(393 204)" fill="none" stroke="#d4ffff" stroke-width="4" opacity=".9"><path d="M0 0q25 22 0 44M15 -8q35 30 0 60M30 -16q45 38 0 76"/></g>
-</g>
-<text x="665" y="375" text-anchor="end" fill="#d4ffff" opacity=".8" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CARD COLLECTION</text>
-</svg></div><h3>Le Dragon abyssal</h3><p>Une créature marine fantastique dans des nuances saphir.</p><div class="row"><span class="price">700 €</span><a class="btn smallbtn" href="#contact">Voir le dossier →</a></div></article><article class="card" style="--accent:#c18cff"><div class="cardtop"><span>ÉDITION 06</span><span>SHEMS ✦</span></div><div class="art"><svg class="shems-art" viewBox="0 0 700 400" role="img" aria-label="Carte SHEMS COSMOS futuriste avec argent, puce dorée et billets" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#46217c"/><stop offset=".55" stop-color="#071329"/><stop offset="1" stop-color="#d4a1ff"/></linearGradient>
- <linearGradient id="metal5" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5e4ff"/><stop offset=".32" stop-color="#d4a1ff"/><stop offset=".68" stop-color="#8a642c"/><stop offset="1" stop-color="#f5e4ff"/></linearGradient>
- <linearGradient id="cash5" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9af0c2"/><stop offset=".5" stop-color="#1b956e"/><stop offset="1" stop-color="#0d503f"/></linearGradient>
- <filter id="shadow5" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
-</defs>
-<rect width="700" height="400" rx="22" fill="url(#bg5)"/>
-<path d="M0 320 700 70M-20 370 650 130M80 400 700 180" stroke="#d4a1ff" opacity=".22" stroke-width="2"/>
-<circle cx="570" cy="105" r="125" fill="#d4a1ff" opacity=".12"/><circle cx="570" cy="105" r="88" fill="none" stroke="#f5e4ff" opacity=".45" stroke-width="2"/>
-<!-- banknotes -->
-<g transform="translate(420 235) rotate(-13)" opacity=".94">
- <rect x="0" y="0" width="220" height="112" rx="9" fill="url(#cash5)" stroke="#c4ffdf" stroke-width="3"/>
- <rect x="10" y="10" width="200" height="92" rx="5" fill="none" stroke="#c4ffdf" stroke-width="2" opacity=".7"/>
- <circle cx="110" cy="56" r="34" fill="none" stroke="#d6ffe9" stroke-width="3" opacity=".7"/>
- <text x="110" y="67" text-anchor="middle" fill="#e6fff1" font-family="Arial" font-size="34" font-weight="bold">€</text>
- <text x="20" y="31" fill="#e6fff1" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CASH</text>
- <text x="174" y="91" fill="#e6fff1" font-family="Arial" font-size="13">100</text>
-</g>
-<!-- coins -->
-<g transform="translate(555 55)"><ellipse cx="0" cy="0" rx="39" ry="12" fill="#000" opacity=".35" filter="url(#shadow5)"/><circle cx="0" cy="-6" r="31" fill="url(#metal5)" stroke="#f5e4ff" stroke-width="3"/><circle cx="0" cy="-6" r="22" fill="none" stroke="#fff4c9" stroke-width="2" opacity=".8"/><text x="0" y="5" text-anchor="middle" fill="#513712" font-family="Arial" font-size="26" font-weight="bold">€</text></g>
-<!-- main premium payment card -->
-<g transform="translate(65 58) rotate(-7 245 135)">
- <rect x="10" y="18" width="485" height="286" rx="26" fill="#000" opacity=".55" filter="url(#shadow5)"/>
- <rect x="0" y="0" width="485" height="286" rx="24" fill="#101a31" stroke="url(#metal5)" stroke-width="5"/>
- <rect x="10" y="10" width="465" height="266" rx="18" fill="url(#bg5)" opacity=".72"/>
- <path d="M20 225 Q190 115 465 35M20 260 Q240 130 465 75" fill="none" stroke="#d4a1ff" stroke-width="2" opacity=".45"/>
- <path d="M18 18 H465 V268 H18Z" fill="none" stroke="#f5e4ff" stroke-width="1.5" opacity=".4"/>
- <text x="32" y="52" fill="#f5e4ff" font-family="Arial,sans-serif" font-size="24" font-weight="bold" letter-spacing="6">SHEMS</text>
- <text x="34" y="75" fill="#dceaff" font-family="Arial,sans-serif" font-size="10" letter-spacing="4">FUTURE FINANCE</text>
- <rect x="34" y="112" width="68" height="52" rx="8" fill="url(#metal5)" stroke="#fff2c0" stroke-width="2"/>
- <path d="M57 112V164M80 112V164M34 138H102" stroke="#76521f" stroke-width="2"/>
- <path d="M126 120 Q150 105 174 120 T222 120" fill="none" stroke="#f5e4ff" stroke-width="3" opacity=".65"/>
- <text x="34" y="207" fill="#f7f2df" font-family="Arial,sans-serif" font-size="21" letter-spacing="5">••••  ••••  ••••  0006</text>
- <text x="34" y="246" fill="#f5e4ff" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">COSMOS  /  EDITION 06</text>
- <g transform="translate(393 204)" fill="none" stroke="#f5e4ff" stroke-width="4" opacity=".9"><path d="M0 0q25 22 0 44M15 -8q35 30 0 60M30 -16q45 38 0 76"/></g>
-</g>
-<text x="665" y="375" text-anchor="end" fill="#f5e4ff" opacity=".8" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CARD COLLECTION</text>
-</svg></div><h3>La Reine cosmique</h3><p>Une panthère mystique sous une constellation violette.</p><div class="row"><span class="price">800 €</span><a class="btn smallbtn" href="#contact">Voir le dossier →</a></div></article><article class="card" style="--accent:#e9bb75"><div class="cardtop"><span>ÉDITION 07</span><span>SHEMS ✦</span></div><div class="art"><svg class="shems-art" viewBox="0 0 700 400" role="img" aria-label="Carte SHEMS IMPERIAL futuriste avec argent, puce dorée et billets" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#633b24"/><stop offset=".55" stop-color="#071329"/><stop offset="1" stop-color="#e8bb82"/></linearGradient>
- <linearGradient id="metal6" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d1"/><stop offset=".32" stop-color="#e8bb82"/><stop offset=".68" stop-color="#8a642c"/><stop offset="1" stop-color="#fff0d1"/></linearGradient>
- <linearGradient id="cash6" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9af0c2"/><stop offset=".5" stop-color="#1b956e"/><stop offset="1" stop-color="#0d503f"/></linearGradient>
- <filter id="shadow6" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
-</defs>
-<rect width="700" height="400" rx="22" fill="url(#bg6)"/>
-<path d="M0 320 700 70M-20 370 650 130M80 400 700 180" stroke="#e8bb82" opacity=".22" stroke-width="2"/>
-<circle cx="570" cy="105" r="125" fill="#e8bb82" opacity=".12"/><circle cx="570" cy="105" r="88" fill="none" stroke="#fff0d1" opacity=".45" stroke-width="2"/>
-<!-- banknotes -->
-<g transform="translate(420 235) rotate(-13)" opacity=".94">
- <rect x="0" y="0" width="220" height="112" rx="9" fill="url(#cash6)" stroke="#c4ffdf" stroke-width="3"/>
- <rect x="10" y="10" width="200" height="92" rx="5" fill="none" stroke="#c4ffdf" stroke-width="2" opacity=".7"/>
- <circle cx="110" cy="56" r="34" fill="none" stroke="#d6ffe9" stroke-width="3" opacity=".7"/>
- <text x="110" y="67" text-anchor="middle" fill="#e6fff1" font-family="Arial" font-size="34" font-weight="bold">€</text>
- <text x="20" y="31" fill="#e6fff1" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CASH</text>
- <text x="174" y="91" fill="#e6fff1" font-family="Arial" font-size="13">100</text>
-</g>
-<!-- coins -->
-<g transform="translate(555 55)"><ellipse cx="0" cy="0" rx="39" ry="12" fill="#000" opacity=".35" filter="url(#shadow6)"/><circle cx="0" cy="-6" r="31" fill="url(#metal6)" stroke="#fff0d1" stroke-width="3"/><circle cx="0" cy="-6" r="22" fill="none" stroke="#fff4c9" stroke-width="2" opacity=".8"/><text x="0" y="5" text-anchor="middle" fill="#513712" font-family="Arial" font-size="26" font-weight="bold">€</text></g>
-<!-- main premium payment card -->
-<g transform="translate(65 58) rotate(-7 245 135)">
- <rect x="10" y="18" width="485" height="286" rx="26" fill="#000" opacity=".55" filter="url(#shadow6)"/>
- <rect x="0" y="0" width="485" height="286" rx="24" fill="#101a31" stroke="url(#metal6)" stroke-width="5"/>
- <rect x="10" y="10" width="465" height="266" rx="18" fill="url(#bg6)" opacity=".72"/>
- <path d="M20 225 Q190 115 465 35M20 260 Q240 130 465 75" fill="none" stroke="#e8bb82" stroke-width="2" opacity=".45"/>
- <path d="M18 18 H465 V268 H18Z" fill="none" stroke="#fff0d1" stroke-width="1.5" opacity=".4"/>
- <text x="32" y="52" fill="#fff0d1" font-family="Arial,sans-serif" font-size="24" font-weight="bold" letter-spacing="6">SHEMS</text>
- <text x="34" y="75" fill="#dceaff" font-family="Arial,sans-serif" font-size="10" letter-spacing="4">FUTURE FINANCE</text>
- <rect x="34" y="112" width="68" height="52" rx="8" fill="url(#metal6)" stroke="#fff2c0" stroke-width="2"/>
- <path d="M57 112V164M80 112V164M34 138H102" stroke="#76521f" stroke-width="2"/>
- <path d="M126 120 Q150 105 174 120 T222 120" fill="none" stroke="#fff0d1" stroke-width="3" opacity=".65"/>
- <text x="34" y="207" fill="#f7f2df" font-family="Arial,sans-serif" font-size="21" letter-spacing="5">••••  ••••  ••••  0007</text>
- <text x="34" y="246" fill="#fff0d1" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">IMPERIAL  /  EDITION 07</text>
- <g transform="translate(393 204)" fill="none" stroke="#fff0d1" stroke-width="4" opacity=".9"><path d="M0 0q25 22 0 44M15 -8q35 30 0 60M30 -16q45 38 0 76"/></g>
-</g>
-<text x="665" y="375" text-anchor="end" fill="#fff0d1" opacity=".8" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CARD COLLECTION</text>
-</svg></div><h3>Le Griffon impérial</h3><p>Un gardien légendaire aux reflets bronze et or profond.</p><div class="row"><span class="price">900 €</span><a class="btn smallbtn" href="#contact">Voir le dossier →</a></div></article><article class="card" style="--accent:#ffe28a"><div class="cardtop"><span>ÉDITION 08</span><span>SHEMS ✦</span></div><div class="art"><svg class="shems-art" viewBox="0 0 700 400" role="img" aria-label="Carte SHEMS INFINITE futuriste avec argent, puce dorée et billets" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="bg7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#272b57"/><stop offset=".55" stop-color="#071329"/><stop offset="1" stop-color="#ffe6a0"/></linearGradient>
- <linearGradient id="metal7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9dc"/><stop offset=".32" stop-color="#ffe6a0"/><stop offset=".68" stop-color="#8a642c"/><stop offset="1" stop-color="#fff9dc"/></linearGradient>
- <linearGradient id="cash7" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9af0c2"/><stop offset=".5" stop-color="#1b956e"/><stop offset="1" stop-color="#0d503f"/></linearGradient>
- <filter id="shadow7" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
-</defs>
-<rect width="700" height="400" rx="22" fill="url(#bg7)"/>
-<path d="M0 320 700 70M-20 370 650 130M80 400 700 180" stroke="#ffe6a0" opacity=".22" stroke-width="2"/>
-<circle cx="570" cy="105" r="125" fill="#ffe6a0" opacity=".12"/><circle cx="570" cy="105" r="88" fill="none" stroke="#fff9dc" opacity=".45" stroke-width="2"/>
-<!-- banknotes -->
-<g transform="translate(420 235) rotate(-13)" opacity=".94">
- <rect x="0" y="0" width="220" height="112" rx="9" fill="url(#cash7)" stroke="#c4ffdf" stroke-width="3"/>
- <rect x="10" y="10" width="200" height="92" rx="5" fill="none" stroke="#c4ffdf" stroke-width="2" opacity=".7"/>
- <circle cx="110" cy="56" r="34" fill="none" stroke="#d6ffe9" stroke-width="3" opacity=".7"/>
- <text x="110" y="67" text-anchor="middle" fill="#e6fff1" font-family="Arial" font-size="34" font-weight="bold">€</text>
- <text x="20" y="31" fill="#e6fff1" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CASH</text>
- <text x="174" y="91" fill="#e6fff1" font-family="Arial" font-size="13">100</text>
-</g>
-<!-- coins -->
-<g transform="translate(555 55)"><ellipse cx="0" cy="0" rx="39" ry="12" fill="#000" opacity=".35" filter="url(#shadow7)"/><circle cx="0" cy="-6" r="31" fill="url(#metal7)" stroke="#fff9dc" stroke-width="3"/><circle cx="0" cy="-6" r="22" fill="none" stroke="#fff4c9" stroke-width="2" opacity=".8"/><text x="0" y="5" text-anchor="middle" fill="#513712" font-family="Arial" font-size="26" font-weight="bold">€</text></g>
-<!-- main premium payment card -->
-<g transform="translate(65 58) rotate(-7 245 135)">
- <rect x="10" y="18" width="485" height="286" rx="26" fill="#000" opacity=".55" filter="url(#shadow7)"/>
- <rect x="0" y="0" width="485" height="286" rx="24" fill="#101a31" stroke="url(#metal7)" stroke-width="5"/>
- <rect x="10" y="10" width="465" height="266" rx="18" fill="url(#bg7)" opacity=".72"/>
- <path d="M20 225 Q190 115 465 35M20 260 Q240 130 465 75" fill="none" stroke="#ffe6a0" stroke-width="2" opacity=".45"/>
- <path d="M18 18 H465 V268 H18Z" fill="none" stroke="#fff9dc" stroke-width="1.5" opacity=".4"/>
- <text x="32" y="52" fill="#fff9dc" font-family="Arial,sans-serif" font-size="24" font-weight="bold" letter-spacing="6">SHEMS</text>
- <text x="34" y="75" fill="#dceaff" font-family="Arial,sans-serif" font-size="10" letter-spacing="4">FUTURE FINANCE</text>
- <rect x="34" y="112" width="68" height="52" rx="8" fill="url(#metal7)" stroke="#fff2c0" stroke-width="2"/>
- <path d="M57 112V164M80 112V164M34 138H102" stroke="#76521f" stroke-width="2"/>
- <path d="M126 120 Q150 105 174 120 T222 120" fill="none" stroke="#fff9dc" stroke-width="3" opacity=".65"/>
- <text x="34" y="207" fill="#f7f2df" font-family="Arial,sans-serif" font-size="21" letter-spacing="5">••••  ••••  ••••  0008</text>
- <text x="34" y="246" fill="#fff9dc" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">INFINITE  /  EDITION 08</text>
- <g transform="translate(393 204)" fill="none" stroke="#fff9dc" stroke-width="4" opacity=".9"><path d="M0 0q25 22 0 44M15 -8q35 30 0 60M30 -16q45 38 0 76"/></g>
-</g>
-<text x="665" y="375" text-anchor="end" fill="#fff9dc" opacity=".8" font-family="Arial" font-size="12" letter-spacing="3">SHEMS CARD COLLECTION</text>
-</svg></div><h3>Le Souverain des étoiles</h3><p>Un dragon céleste serti de lumière, pour l’édition ultime.</p><div class="row"><span class="price">1 000 €</span><a class="btn smallbtn" href="#contact">Voir le dossier →</a></div></article>
+<article class="card" style="--accent:#55caff"><div class="cardtop"><span>ÉDITION 01</span><span>SHEMS ✦</span></div><div class="art"><div class="card-face" style="--card-accent:#f4c96a"><img class="card-creature" src="https://images.stockcake.com/public/0/1/b/01bcdd0c-6313-4a82-a968-1d6d8ee80b1f_medium/celestial-lion-spirit-stockcake.jpg" alt="L’Éclaireur"><div class="face-shade"></div><div class="face-brand">SHEMS <span>✦</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 01</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>300 €</strong></div><div class="face-bottom"><span>ÉDITION 01</span><span>✧ ✦ ✧</span></div></div></div><h3>L’Éclaireur</h3><p>Un lion solaire stylisé, symbole d’audace et de premier départ.</p><div class="row"><span class="price">300 €</span><span class="card-mark">SHEMS ✦</span></div></article><article class="card" style="--accent:#b9d9f5"><div class="cardtop"><span>ÉDITION 02</span><span>SHEMS ✦</span></div><div class="art"><div class="card-face" style="--card-accent:#b9e9ff"><img class="card-creature" src="https://images.stockcake.com/public/8/b/d/8bd7ecc2-8788-4342-b90f-2a56c06899b3_medium/glacial-dragon-rising-stockcake.jpg" alt="Le Gardien des glaces"><div class="face-shade"></div><div class="face-brand">SHEMS <span>✦</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 02</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>400 €</strong></div><div class="face-bottom"><span>ÉDITION 02</span><span>✧ ✦ ✧</span></div></div></div><h3>Le Gardien des glaces</h3><p>Un dragon de cristal dans des reflets argentés et polaires.</p><div class="row"><span class="price">400 €</span><span class="card-mark">SHEMS ✦</span></div></article><article class="card" style="--accent:#ffc64a"><div class="cardtop"><span>ÉDITION 03</span><span>SHEMS ✦</span></div><div class="art"><div class="card-face" style="--card-accent:#ffdf78"><img class="card-creature" src="https://images.stockcake.com/public/8/7/f/87f04e64-aa1b-4249-9f86-715b5307a728_medium/mystical-golden-lion-stockcake.jpg" alt="Le Roi solaire"><div class="face-shade"></div><div class="face-brand">SHEMS <span>✦</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 03</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>500 €</strong></div><div class="face-bottom"><span>ÉDITION 03</span><span>✧ ✦ ✧</span></div></div></div><h3>Le Roi solaire</h3><p>Une crinière dorée et des éclats d’or pour une présence affirmée.</p><div class="row"><span class="price">500 €</span><span class="card-mark">SHEMS ✦</span></div></article><article class="card" style="--accent:#70caff"><div class="cardtop"><span>ÉDITION 04</span><span>SHEMS ✦</span></div><div class="art"><div class="card-face" style="--card-accent:#78dcff"><img class="card-creature" src="https://images.stockcake.com/public/3/1/c/31c31842-06b9-409a-b74b-dc4f41f445da_medium/ethereal-blue-phoenix-stockcake.jpg" alt="Le Phénix céleste"><div class="face-shade"></div><div class="face-brand">SHEMS <span>✦</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 04</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>600 €</strong></div><div class="face-bottom"><span>ÉDITION 04</span><span>✧ ✦ ✧</span></div></div></div><h3>Le Phénix céleste</h3><p>Un oiseau mythique aux ailes bleues, entre ciel et lumière.</p><div class="row"><span class="price">600 €</span><span class="card-mark">SHEMS ✦</span></div></article><article class="card" style="--accent:#45d9ff"><div class="cardtop"><span>ÉDITION 05</span><span>SHEMS ✦</span></div><div class="art"><div class="card-face" style="--card-accent:#5de1e8"><img class="card-creature" src="https://images.stockcake.com/public/8/d/d/8dd72ac0-814b-4629-9114-caa3bd490174_medium/abyssal-dragon-rising-stockcake.jpg" alt="Le Dragon abyssal"><div class="face-shade"></div><div class="face-brand">SHEMS <span>✦</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 05</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>700 €</strong></div><div class="face-bottom"><span>ÉDITION 05</span><span>✧ ✦ ✧</span></div></div></div><h3>Le Dragon abyssal</h3><p>Une créature marine fantastique dans des nuances saphir.</p><div class="row"><span class="price">700 €</span><span class="card-mark">SHEMS ✦</span></div></article><article class="card" style="--accent:#c18cff"><div class="cardtop"><span>ÉDITION 06</span><span>SHEMS ✦</span></div><div class="art"><div class="card-face" style="--card-accent:#d4a1ff"><img class="card-creature" src="https://images.stockcake.com/public/2/0/c/20cfc4bd-abc6-47a2-a4bf-7208b77b90af_medium/cosmic-panther-emerges-stockcake.jpg" alt="La Reine cosmique"><div class="face-shade"></div><div class="face-brand">SHEMS <span>✦</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 06</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>800 €</strong></div><div class="face-bottom"><span>ÉDITION 06</span><span>✧ ✦ ✧</span></div></div></div><h3>La Reine cosmique</h3><p>Une panthère mystique sous une constellation violette.</p><div class="row"><span class="price">800 €</span><span class="card-mark">SHEMS ✦</span></div></article><article class="card" style="--accent:#e9bb75"><div class="cardtop"><span>ÉDITION 07</span><span>SHEMS ✦</span></div><div class="art"><div class="card-face" style="--card-accent:#e8bb82"><img class="card-creature" src="https://images.stockcake.com/public/1/f/5/1f5a0f76-b937-4c1a-a45d-4f8deab24d71_medium/majestic-griffin-guardian-stockcake.jpg" alt="Le Griffon impérial"><div class="face-shade"></div><div class="face-brand">SHEMS <span>✦</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 07</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>900 €</strong></div><div class="face-bottom"><span>ÉDITION 07</span><span>✧ ✦ ✧</span></div></div></div><h3>Le Griffon impérial</h3><p>Un gardien légendaire aux reflets bronze et or profond.</p><div class="row"><span class="price">900 €</span><span class="card-mark">SHEMS ✦</span></div></article><article class="card" style="--accent:#ffe28a"><div class="cardtop"><span>ÉDITION 08</span><span>SHEMS ✦</span></div><div class="art"><div class="card-face" style="--card-accent:#ffe6a0"><img class="card-creature" src="https://images.stockcake.com/public/3/d/f/3dfed0d0-567f-47e3-a442-e6e7b3168616_medium/cosmic-dragon-majesty-stockcake.jpg" alt="Le Souverain des étoiles"><div class="face-shade"></div><div class="face-brand">SHEMS <span>✦</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 08</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>1 000 €</strong></div><div class="face-bottom"><span>ÉDITION 08</span><span>✧ ✦ ✧</span></div></div></div><h3>Le Souverain des étoiles</h3><p>Un dragon céleste serti de lumière, pour l’édition ultime.</p><div class="row"><span class="price">1 000 €</span><span class="card-mark">SHEMS ✦</span></div></article>
 </div><div class="note">Les illustrations représentent des concepts graphiques de la collection. Les fonctionnalités, frais, conditions, critères d’éligibilité et éventuels montants associés doivent être confirmés par des documents vérifiables avant tout paiement. Aucun gain ni rendement n’est garanti par cette page.</div></div></section>
-<section><div class="wrap"><div class="head"><div class="eyebrow">Votre parcours</div><h2>De la découverte à la décision</h2></div><div class="steps"><div class="step"><b>01 — Choisir une carte</b><span class="muted">Sélectionnez l’univers visuel qui vous plaît.</span></div><div class="step"><b>02 — Lire le dossier</b><span class="muted">Examinez les caractéristiques, les justificatifs et les conditions écrites.</span></div><div class="step"><b>03 — Décider librement</b><span class="muted">Ne payez qu’après vérification complète des informations et de l’identité du vendeur.</span></div></div></div></section>
-<section id="contact"><div class="wrap"><div class="contact"><div class="eyebrow">Contact SHEMS CARD</div><h2>Demandez votre dossier</h2><p class="muted">Coordonnées professionnelles à compléter après confirmation.</p><p><b>E-mail :</b> À renseigner</p><p><b>WhatsApp :</b> À renseigner</p></div></div></section></main><footer><div class="wrap">SHEMS CARD · Collection fantastique · Illustrations IA : StockCake · Visuels gratuits pour usage commercial selon les fiches sources.</div></footer></body></html>
+<section><div class="wrap"><div class="head"><div class="eyebrow">La collection</div><h2>Huit créations. Une signature.</h2></div><div class="steps"><div class="step"><b>Une identité visuelle</b><span class="muted">Chaque carte possède son propre univers artistique.</span></div><div class="step"><b>Une finition premium</b><span class="muted">Des cadres métalliques, des reflets et des détails lumineux.</span></div><div class="step"><b>Une collection numérotée</b><span class="muted">Huit éditions présentées dans une galerie immersive.</span></div></div></div></section>
+<section id="contact"><div class="wrap"><div class="contact"><div class="eyebrow">Contact SHEMS CARD</div><h2>Présentation de la collection</h2><p class="muted">Espace de présentation SHEMS CARD.</p><p><b>E-mail :</b> À renseigner</p><p><b>WhatsApp :</b> À renseigner</p></div></div></section></main><footer><div class="wrap">SHEMS CARD <span class="footer-dot">✦</span> Collection privée · Éditions numérotées</div></footer></body></html>
