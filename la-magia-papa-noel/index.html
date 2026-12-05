@@ -29,6 +29,14 @@ button,a{transition:transform .2s ease,filter .2s ease}
 button:active,a:active{filter:brightness(.94)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
+<style id="kn-pull-refresh-style">
+html{overscroll-behavior-y:contain}
+#kn-pull-refresh{position:fixed;z-index:99999;top:env(safe-area-inset-top,0px);left:50%;transform:translate(-50%,-125%);display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:0 0 18px 18px;background:rgba(15,23,42,.94);color:#fff;font:600 13px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .16s ease;pointer-events:none}
+#kn-pull-refresh.visible{transform:translate(-50%,0)}
+#kn-pull-refresh .kn-spinner{width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:knRefreshSpin .7s linear infinite}
+@keyframes knRefreshSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#kn-pull-refresh{transition:none}#kn-pull-refresh .kn-spinner{animation:none}}
+</style>
 </head>
 <body>
 <div class="top">UNA TEMPORADA PARA COMPARTIR · NAVIDAD 2026</div>
@@ -121,7 +129,13 @@ form.addEventListener("submit", async (event) => {
 </script>
 
 <script>
-// Actualisation par geste « tirer vers le bas » sur mobile, lorsque la page est tout en haut.
-(()=>{let startY=null;let refreshing=false;document.addEventListener("touchstart",e=>{if(e.touches.length===1&&window.scrollY<=0){startY=e.touches[0].clientY;}else{startY=null;}},{passive:true});document.addEventListener("touchend",e=>{if(startY===null||refreshing)return;const delta=e.changedTouches[0].clientY-startY;startY=null;if(delta>=100&&window.scrollY<=0){refreshing=true;window.location.reload();}},{passive:true});})();
+(()=>{let startY=0,delta=0,armed=false,busy=false;let indicator;
+function setup(){if(indicator)return;indicator=document.createElement('div');indicator.id='kn-pull-refresh';indicator.innerHTML='<span class="kn-spinner"></span><span>Actualisation…</span>';document.body.appendChild(indicator)}
+document.addEventListener('DOMContentLoaded',setup,{once:true});if(document.body)setup();
+document.addEventListener('touchstart',e=>{if(busy||e.touches.length!==1)return;startY=e.touches[0].clientY;delta=0;armed=window.scrollY<=1;},{passive:true});
+document.addEventListener('touchmove',e=>{if(!armed||busy||e.touches.length!==1)return;delta=e.touches[0].clientY-startY;if(delta>0&&window.scrollY<=1){e.preventDefault();setup();indicator.classList.toggle('visible',delta>12);if(delta>85)indicator.querySelector('span:last-child').textContent='Relâchez pour actualiser';else indicator.querySelector('span:last-child').textContent='Tirez pour actualiser';}else if(delta<0){armed=false;indicator?.classList.remove('visible');}},{passive:false});
+function finish(){if(!armed||busy)return;armed=false;if(delta>85&&window.scrollY<=1){busy=true;setup();indicator.classList.add('visible');indicator.querySelector('span:last-child').textContent='Actualisation…';setTimeout(()=>window.location.reload(),120);}else indicator?.classList.remove('visible');startY=0;delta=0}
+document.addEventListener('touchend',finish,{passive:true});document.addEventListener('touchcancel',()=>{armed=false;indicator?.classList.remove('visible');startY=0;delta=0;},{passive:true});
+})();
 </script>
 </body></html>
