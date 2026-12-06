@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add('site-loading');</script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d18">
 <meta name="description" content="BRYAN TECH provides graphic design, digital marketing, WhatsApp Business support and web solutions remotely from Benin for businesses in Europe, the United States and beyond.">
@@ -275,6 +276,36 @@ footer{border-color:#e0e3df;color:#788286}.footer-inner strong{color:#34464b}
 @media(max-width:760px){.promo-flyer{grid-template-columns:1fr;gap:20px;padding:28px 22px}.promo-art{min-height:340px;padding:0}.promo-poster{min-height:345px}.promo-copy h2{font-size:clamp(38px,10vw,54px)}}
 @media(max-width:420px){.promo-list{grid-template-columns:1fr;gap:11px}.promo-art{min-height:320px}.promo-poster{min-height:330px;padding:26px}.promo-poster h3{margin-top:38px}.poster-contact{left:26px;right:26px;bottom:24px}}
 
+
+/* Native document scrolling + progressive section placeholders */
+html, body { min-height:100%; height:auto; }
+html { overflow-y:auto; overscroll-behavior-y:auto; }
+body { position:static; overflow-x:clip; overflow-y:visible; }
+main section, main .page.active { position:relative; }
+html.site-loading main section::after,
+html.site-loading main .page.active::after {
+  content:""; position:absolute; inset:0; z-index:30; pointer-events:none;
+  opacity:1; visibility:visible; transition:opacity .32s ease, visibility .32s ease;
+  background:
+    linear-gradient(90deg,transparent,rgba(150,160,175,.13),transparent) 0 0/220% 100%,
+    linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.10)) 0 0) 5% 12%/34% 12px no-repeat,
+    linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.10)) 0 0) 5% 20%/62% 10px no-repeat,
+    linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.10)) 0 0) 5% 30%/90% 26% no-repeat,
+    linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.10)) 0 0) 5% 64%/42% 12px no-repeat,
+    linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.10)) 0 0) 5% 72%/88% 18% no-repeat,
+    var(--site-skeleton-surface,rgba(128,138,150,.07));
+  background-repeat:no-repeat;
+  animation:site-skeleton-shimmer 1.35s linear infinite;
+}
+html.site-content-ready main section::after,
+html.site-content-ready main .page.active::after {
+  opacity:0; visibility:hidden;
+}
+@keyframes site-skeleton-shimmer { to { background-position: -220% 0,5% 12%,5% 20%,5% 30%,5% 64%,5% 72%,0 0; } }
+@media(prefers-reduced-motion:reduce) {
+  html.site-loading main section::after, html.site-loading main .page.active::after { animation:none; transition:none; }
+}
+
 </style>
 
 <script type="application/ld+json">
@@ -330,7 +361,7 @@ button:active,a:active{filter:brightness(.94)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <style id="kn-pull-refresh-style">
-html{overscroll-behavior-y:contain}
+html{overscroll-behavior-y:auto}
 #kn-pull-refresh{position:fixed;z-index:99999;top:env(safe-area-inset-top,0px);left:50%;transform:translate(-50%,-125%);display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:0 0 18px 18px;background:rgba(15,23,42,.94);color:#fff;font:600 13px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .16s ease;pointer-events:none}
 #kn-pull-refresh.visible{transform:translate(-50%,0)}
 #kn-pull-refresh .kn-spinner{width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:knRefreshSpin .7s linear infinite}
@@ -571,13 +602,49 @@ document.querySelectorAll('.project-card').forEach((card,i)=>{
 </script>
 
 <script>
-(()=>{let startY=0,delta=0,armed=false,busy=false;let indicator;
-function setup(){if(indicator)return;indicator=document.createElement('div');indicator.id='kn-pull-refresh';indicator.innerHTML='<span class="kn-spinner"></span><span>Actualisation…</span>';document.body.appendChild(indicator)}
-document.addEventListener('DOMContentLoaded',setup,{once:true});if(document.body)setup();
-document.addEventListener('touchstart',e=>{if(busy||e.touches.length!==1)return;startY=e.touches[0].clientY;delta=0;armed=window.scrollY<=1;},{passive:true});
-document.addEventListener('touchmove',e=>{if(!armed||busy||e.touches.length!==1)return;delta=e.touches[0].clientY-startY;if(delta>0&&window.scrollY<=1){e.preventDefault();setup();indicator.classList.toggle('visible',delta>12);if(delta>85)indicator.querySelector('span:last-child').textContent='Relâchez pour actualiser';else indicator.querySelector('span:last-child').textContent='Tirez pour actualiser';}else if(delta<0){armed=false;indicator?.classList.remove('visible');}},{passive:false});
-function finish(){if(!armed||busy)return;armed=false;if(delta>85&&window.scrollY<=1){busy=true;setup();indicator.classList.add('visible');indicator.querySelector('span:last-child').textContent='Actualisation…';setTimeout(()=>window.location.reload(),120);}else indicator?.classList.remove('visible');startY=0;delta=0}
-document.addEventListener('touchend',finish,{passive:true});document.addEventListener('touchcancel',()=>{armed=false;indicator?.classList.remove('visible');startY=0;delta=0;},{passive:true});
+(()=> {
+  const markReady=()=>document.documentElement.classList.add('site-content-ready');
+  const prepareMedia=()=>{
+    const images=[...document.images];
+    let firstVisible=true;
+    for(const img of images){
+      const r=img.getBoundingClientRect();
+      const aboveFold=r.top < window.innerHeight && r.bottom > 0;
+      if(aboveFold){
+        img.loading='eager';
+        if(firstVisible && !img.hasAttribute('fetchpriority')) img.fetchPriority='high';
+        firstVisible=false;
+      } else {
+        img.loading='lazy';
+      }
+      if(!img.hasAttribute('decoding')) img.decoding='async';
+    }
+  };
+  const waitForCriticalMedia=()=>{
+    prepareMedia();
+    const critical=[...document.images].filter(img=>{
+      const r=img.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0 && !img.complete;
+    });
+    const settled=Promise.all(critical.map(img=>new Promise(resolve=>{
+      img.addEventListener('load',resolve,{once:true});
+      img.addEventListener('error',resolve,{once:true});
+    })));
+    return Promise.race([settled,new Promise(resolve=>setTimeout(resolve,1800))]);
+  };
+  document.addEventListener('DOMContentLoaded',()=>{
+    waitForCriticalMedia().then(()=>requestAnimationFrame(markReady));
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{
+        for(const entry of entries) if(entry.isIntersecting){
+          entry.target.querySelectorAll('img').forEach(img=>{if(!img.hasAttribute('fetchpriority'))img.loading='lazy';});
+          observer.unobserve(entry.target);
+        }
+      },{rootMargin:'300px 0px'});
+      document.querySelectorAll('main section, main .page').forEach(el=>observer.observe(el));
+    }
+  },{once:true});
+  window.addEventListener('load',()=>{prepareMedia();markReady();},{once:true});
 })();
 </script>
 </body></html>
