@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script>document.documentElement.classList.add('site-loading');</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b35">
 <meta name="description" content="AURIVEXA — concept indépendant d'expérience financière numérique, portfolio et interfaces produits.">
@@ -36,6 +37,36 @@ section{padding:68px 0}.section-head{max-width:700px;margin:0 auto 34px;text-ali
 .long-conclusion h2{font:800 22px Manrope;margin:0 0 10px}
 .long-conclusion p{color:#d2e0dc;font-size:13px;line-height:1.85;margin:0}
 @media(max-width:700px){.detail-long-content{padding:0 17px;margin-top:28px}.long-intro,.long-section,.long-conclusion{padding:21px 19px}.long-section h2{font-size:20px}}
+
+
+/* Native document scrolling + progressive section placeholders */
+html, body { min-height:100%; height:auto; }
+html { overflow-y:auto; overscroll-behavior-y:auto; }
+body { position:static; overflow-x:clip; overflow-y:visible; }
+main section, main .page.active { position:relative; }
+html.site-loading main section::after,
+html.site-loading main .page.active::after {
+  content:""; position:absolute; inset:0; z-index:30; pointer-events:none;
+  opacity:1; visibility:visible; transition:opacity .32s ease, visibility .32s ease;
+  background:
+    linear-gradient(90deg,transparent,rgba(150,160,175,.13),transparent) 0 0/220% 100%,
+    linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.10)) 0 0) 5% 12%/34% 12px no-repeat,
+    linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.10)) 0 0) 5% 20%/62% 10px no-repeat,
+    linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.10)) 0 0) 5% 30%/90% 26% no-repeat,
+    linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.10)) 0 0) 5% 64%/42% 12px no-repeat,
+    linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.10)) 0 0) 5% 72%/88% 18% no-repeat,
+    var(--site-skeleton-surface,rgba(128,138,150,.07));
+  background-repeat:no-repeat;
+  animation:site-skeleton-shimmer 1.35s linear infinite;
+}
+html.site-content-ready main section::after,
+html.site-content-ready main .page.active::after {
+  opacity:0; visibility:hidden;
+}
+@keyframes site-skeleton-shimmer { to { background-position: -220% 0,5% 12%,5% 20%,5% 30%,5% 64%,5% 72%,0 0; } }
+@media(prefers-reduced-motion:reduce) {
+  html.site-loading main section::after, html.site-loading main .page.active::after { animation:none; transition:none; }
+}
 
 </style>
 <style id="site-motion-enhancement">
@@ -176,5 +207,51 @@ function renderLongDescription(key){
 function showPage(id){if(!pages.includes(id))return;pages.forEach(p=>{const el=document.getElementById(p);if(el)el.classList.toggle('active',p===id)});window.scrollTo({top:0,behavior:'smooth'});}
 function showDetail(key){const d=details[key];if(!d)return;renderLongDescription(key);document.getElementById('detailEyebrow').textContent=d.eyebrow;document.getElementById('detailTitle').textContent=d.title;document.getElementById('detailText').textContent=d.text;const image=document.getElementById('detailImage');image.src=d.image;image.alt=d.imageDescription||('Illustration : '+d.title);image.classList.remove('image-load-error');document.getElementById('detailImageCaption').textContent=d.imageDescription||('Illustration de '+d.title+'.');document.getElementById('detailFeatures').innerHTML=d.features.map(x=>'<li>'+x+'</li>').join('');showPage('detail')}
 
+</script>
+<script>
+(()=> {
+  const markReady=()=>document.documentElement.classList.add('site-content-ready');
+  const prepareMedia=()=>{
+    const images=[...document.images];
+    let firstVisible=true;
+    for(const img of images){
+      const r=img.getBoundingClientRect();
+      const aboveFold=r.top < window.innerHeight && r.bottom > 0;
+      if(aboveFold){
+        img.loading='eager';
+        if(firstVisible && !img.hasAttribute('fetchpriority')) img.fetchPriority='high';
+        firstVisible=false;
+      } else {
+        img.loading='lazy';
+      }
+      if(!img.hasAttribute('decoding')) img.decoding='async';
+    }
+  };
+  const waitForCriticalMedia=()=>{
+    prepareMedia();
+    const critical=[...document.images].filter(img=>{
+      const r=img.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0 && !img.complete;
+    });
+    const settled=Promise.all(critical.map(img=>new Promise(resolve=>{
+      img.addEventListener('load',resolve,{once:true});
+      img.addEventListener('error',resolve,{once:true});
+    })));
+    return Promise.race([settled,new Promise(resolve=>setTimeout(resolve,1800))]);
+  };
+  document.addEventListener('DOMContentLoaded',()=>{
+    waitForCriticalMedia().then(()=>requestAnimationFrame(markReady));
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{
+        for(const entry of entries) if(entry.isIntersecting){
+          entry.target.querySelectorAll('img').forEach(img=>{if(!img.hasAttribute('fetchpriority'))img.loading='lazy';});
+          observer.unobserve(entry.target);
+        }
+      },{rootMargin:'300px 0px'});
+      document.querySelectorAll('main section, main .page').forEach(el=>observer.observe(el));
+    }
+  },{once:true});
+  window.addEventListener('load',()=>{prepareMedia();markReady();},{once:true});
+})();
 </script>
 </body></html>
