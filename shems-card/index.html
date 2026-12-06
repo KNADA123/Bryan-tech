@@ -266,7 +266,7 @@ img[width][height]{height:auto}
  const once=(target,event)=>new Promise(resolve=>target.addEventListener(event,resolve,{once:true}));
  const domReady=document.readyState==='loading'?once(document,'DOMContentLoaded'):Promise.resolve();
  const pageLoad=window.__siteLoadPromise||(document.readyState==='complete'?Promise.resolve():Promise.race([once(window,'load'),new Promise(resolve=>setTimeout(resolve,5000))]));
- const dataReady=()=>root.dataset.dataReady==='true'?Promise.resolve():Promise.race([once(document,'site:data-ready'),new Promise(resolve=>setTimeout(resolve,12000))]);
+ const dataReady=()=>root.dataset.requiresData!=='true'||root.dataset.dataReady==='true'?Promise.resolve():Promise.race([once(document,'site:data-ready'),new Promise(resolve=>setTimeout(resolve,12000))]);
  const prepareMedia=()=>{
   let heroPriorityUsed=false;
   for(const img of document.images){
@@ -307,7 +307,7 @@ img[width][height]{height:auto}
   await Promise.all([pageLoad,decodeCriticalImages(),dataReady()]);
   reveal();
  });
- window.addEventListener('load',()=>{prepareMedia();if(root.dataset.dataReady!=='false')reveal()},{once:true});
+ window.addEventListener('load',prepareMedia,{once:true});
 })();
 </script>
 </body></html>
