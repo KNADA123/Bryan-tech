@@ -222,35 +222,36 @@ button,input,select,textarea{max-width:100%;font:inherit}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
-/* Native document scrolling + progressive section placeholders */
-html, body { min-height:100%; height:auto; }
-html { overflow-y:auto; overscroll-behavior-y:auto; }
-body { position:static; overflow-x:clip; overflow-y:visible; }
-main section, main .page.active { position:relative; }
-html.site-loading main section::after,
-html.site-loading main .page.active::after {
-  content:""; position:absolute; inset:0; z-index:30; pointer-events:none;
-  opacity:1; visibility:visible; transition:opacity .32s ease, visibility .32s ease;
-  background:
-    linear-gradient(90deg,transparent,rgba(150,160,175,.13),transparent) 0 0/220% 100%,
-    linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.10)) 0 0) 5% 12%/34% 12px no-repeat,
-    linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.10)) 0 0) 5% 20%/62% 10px no-repeat,
-    linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.10)) 0 0) 5% 30%/90% 26% no-repeat,
-    linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.10)) 0 0) 5% 64%/42% 12px no-repeat,
-    linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.10)) 0 0) 5% 72%/88% 18% no-repeat,
-    var(--site-skeleton-surface,rgba(128,138,150,.07));
-  background-repeat:no-repeat;
-  animation:site-skeleton-shimmer 1.35s linear infinite;
+/* Production mobile scrolling and loading lifecycle */
+html,body{min-height:100%;height:auto;overscroll-behavior-y:auto;overscroll-behavior-x:contain}
+html{min-height:100dvh;overflow-x:clip;overflow-y:auto;scrollbar-gutter:stable}
+body{min-height:100dvh;height:auto;position:static;overflow-x:clip;overflow-y:visible;touch-action:pan-y}
+#root,#app,[data-app-root]{min-height:100dvh;height:auto;overflow:visible}
+html.site-loading main section,html.site-loading main .page.active{position:relative;isolation:isolate}
+html.site-loading main section::after,html.site-loading main .page.active::after{
+ content:"";position:absolute;inset:0;z-index:50;pointer-events:none;opacity:1;visibility:visible;
+ background:
+ linear-gradient(100deg,transparent 20%,rgba(255,255,255,.30) 48%,transparent 76%) 0 0/220% 100%,
+ linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.13)) 0 0) 5% 9%/28% 11px no-repeat,
+ linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.13)) 0 0) 5% 17%/58% 10px no-repeat,
+ linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.13)) 0 0) 5% 27%/90% 26% no-repeat,
+ linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.13)) 0 0) 5% 62%/40% 11px no-repeat,
+ linear-gradient(var(--site-skeleton-base,rgba(125,135,150,.13)) 0 0) 5% 70%/88% 20% no-repeat,
+ var(--site-skeleton-surface,rgba(125,135,150,.075));
+ background-repeat:no-repeat;animation:site-skeleton-shimmer 1.35s linear infinite;
+ transition:opacity .3s ease,visibility .3s ease
 }
-html.site-content-ready main section::after,
-html.site-content-ready main .page.active::after {
-  opacity:0; visibility:hidden;
+html.site-loading main section>*,html.site-loading main .page.active>*{opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease}
+html.site-content-ready main section::after,html.site-content-ready main .page.active::after{opacity:0;visibility:hidden}
+html.site-content-ready main section>*,html.site-content-ready main .page.active>*{opacity:1;transform:translateY(0)}
+@keyframes site-skeleton-shimmer{to{background-position:-220% 0,5% 9%,5% 17%,5% 27%,5% 62%,5% 70%,0 0}}
+img,video{max-width:100%}
+img{height:auto}
+img[width][height]{height:auto}
+@media(prefers-reduced-motion:reduce){
+ html.site-loading main section::after,html.site-loading main .page.active::after{animation:none;transition:none}
+ html.site-loading main section>*,html.site-loading main .page.active>*{transition:none;transform:none}
 }
-@keyframes site-skeleton-shimmer { to { background-position: -220% 0,5% 12%,5% 20%,5% 30%,5% 64%,5% 72%,0 0; } }
-@media(prefers-reduced-motion:reduce) {
-  html.site-loading main section::after, html.site-loading main .page.active::after { animation:none; transition:none; }
-}
-
 </style></head><body>
 <header><div class="wrap nav"><a class="logo" href="#">SHEMS <span>CARD</span></a><nav><a href="#collection">Collection</a><a href="#avantages">Univers</a><a href="#contact">Contact</a></nav></div></header>
 <main><section class="hero"><div class="wrap"><div class="heroGrid"><div><div class="eyebrow">Une collection de cartes financières futuristes</div><h1>Entrez dans l’univers <span class="gold">SHEMS CARD.</span></h1><p>Une collection de cartes de prestige, conçues comme des pièces visuelles uniques. Découvrez les créations et demandez le dossier détaillé de la formule qui vous intéresse.</p><a class="btn" href="#collection">Explorer la collection ·</a><a class="btn ghost" href="#contact">Demander les informations</a></div><div class="cover"><img class="coverPhoto" src="https://images.stockcake.com/public/3/d/f/3dfed0d0-567f-47e3-a442-e6e7b3168616_medium/cosmic-dragon-majesty-stockcake.jpg" alt="Dragon céleste de la collection SHEMS CARD"><div class="cover-caption"><span>COLLECTION SIGNATURE</span><strong>La puissance des légendes.</strong></div></div></div><div class="features" id="avantages"><div><b>8 univers</b>Identités visuelles distinctes</div><div><b>Finitions</b>Design de collection</div><div><b>Dossier</b>Informations sur demande</div><div><b>Transparence</b>Conditions à examiner</div></div></div></section>
@@ -258,50 +259,55 @@ html.site-content-ready main .page.active::after {
 <article class="card" style="--accent:#55caff"><div class="cardtop"><span>ÉDITION 01</span><span>SHEMS ·</span></div><div class="art"><div class="card-face" style="--card-accent:#f4c96a"><img class="card-creature" src="https://images.stockcake.com/public/0/1/b/01bcdd0c-6313-4a82-a968-1d6d8ee80b1f_medium/celestial-lion-spirit-stockcake.jpg" alt="L’Éclaireur"><div class="face-shade"></div><div class="face-brand">SHEMS <span>·</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 01</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>300 €</strong></div><div class="face-bottom"><span>ÉDITION 01</span><span>· · ·</span></div></div></div><h3>L’Éclaireur</h3><p>Un lion solaire stylisé, symbole d’audace et de premier départ.</p><div class="row"><span class="price">300 €</span><a class="buy-btn" href="https://wa.me/?text=Bonjour%20SHEMS%20CARD%2C%20je%20souhaite%20commander%20L%E2%80%99%C3%89claireur%20(%C3%A9dition%2001)%20au%20prix%20affich%C3%A9%20de%20300%20%E2%82%AC.%20Merci%20de%20me%20communiquer%20les%20modalit%C3%A9s%20et%20moyens%20de%20paiement." target="_blank" rel="noopener">ACHETER · WHATSAPP</a></div></article><article class="card" style="--accent:#b9d9f5"><div class="cardtop"><span>ÉDITION 02</span><span>SHEMS ·</span></div><div class="art"><div class="card-face" style="--card-accent:#b9e9ff"><img class="card-creature" src="https://images.stockcake.com/public/8/b/d/8bd7ecc2-8788-4342-b90f-2a56c06899b3_medium/glacial-dragon-rising-stockcake.jpg" alt="Le Gardien des glaces"><div class="face-shade"></div><div class="face-brand">SHEMS <span>·</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 02</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>400 €</strong></div><div class="face-bottom"><span>ÉDITION 02</span><span>· · ·</span></div></div></div><h3>Le Gardien des glaces</h3><p>Un dragon de cristal dans des reflets argentés et polaires.</p><div class="row"><span class="price">400 €</span><a class="buy-btn" href="https://wa.me/?text=Bonjour%20SHEMS%20CARD%2C%20je%20souhaite%20commander%20Le%20Gardien%20des%20glaces%20(%C3%A9dition%2002)%20au%20prix%20affich%C3%A9%20de%20400%20%E2%82%AC.%20Merci%20de%20me%20communiquer%20les%20modalit%C3%A9s%20et%20moyens%20de%20paiement." target="_blank" rel="noopener">ACHETER · WHATSAPP</a></div></article><article class="card" style="--accent:#ffc64a"><div class="cardtop"><span>ÉDITION 03</span><span>SHEMS ·</span></div><div class="art"><div class="card-face" style="--card-accent:#ffdf78"><img class="card-creature" src="https://images.stockcake.com/public/8/7/f/87f04e64-aa1b-4249-9f86-715b5307a728_medium/mystical-golden-lion-stockcake.jpg" alt="Le Roi solaire"><div class="face-shade"></div><div class="face-brand">SHEMS <span>·</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 03</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>500 €</strong></div><div class="face-bottom"><span>ÉDITION 03</span><span>· · ·</span></div></div></div><h3>Le Roi solaire</h3><p>Une crinière dorée et des éclats d’or pour une présence affirmée.</p><div class="row"><span class="price">500 €</span><a class="buy-btn" href="https://wa.me/?text=Bonjour%20SHEMS%20CARD%2C%20je%20souhaite%20commander%20Le%20Roi%20solaire%20(%C3%A9dition%2003)%20au%20prix%20affich%C3%A9%20de%20500%20%E2%82%AC.%20Merci%20de%20me%20communiquer%20les%20modalit%C3%A9s%20et%20moyens%20de%20paiement." target="_blank" rel="noopener">ACHETER · WHATSAPP</a></div></article><article class="card" style="--accent:#70caff"><div class="cardtop"><span>ÉDITION 04</span><span>SHEMS ·</span></div><div class="art"><div class="card-face" style="--card-accent:#78dcff"><img class="card-creature" src="https://images.stockcake.com/public/3/1/c/31c31842-06b9-409a-b74b-dc4f41f445da_medium/ethereal-blue-phoenix-stockcake.jpg" alt="Le Phénix céleste"><div class="face-shade"></div><div class="face-brand">SHEMS <span>·</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 04</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>600 €</strong></div><div class="face-bottom"><span>ÉDITION 04</span><span>· · ·</span></div></div></div><h3>Le Phénix céleste</h3><p>Un oiseau mythique aux ailes bleues, entre ciel et lumière.</p><div class="row"><span class="price">600 €</span><a class="buy-btn" href="https://wa.me/?text=Bonjour%20SHEMS%20CARD%2C%20je%20souhaite%20commander%20Le%20Ph%C3%A9nix%20c%C3%A9leste%20(%C3%A9dition%2004)%20au%20prix%20affich%C3%A9%20de%20600%20%E2%82%AC.%20Merci%20de%20me%20communiquer%20les%20modalit%C3%A9s%20et%20moyens%20de%20paiement." target="_blank" rel="noopener">ACHETER · WHATSAPP</a></div></article><article class="card" style="--accent:#45d9ff"><div class="cardtop"><span>ÉDITION 05</span><span>SHEMS ·</span></div><div class="art"><div class="card-face" style="--card-accent:#5de1e8"><img class="card-creature" src="https://images.stockcake.com/public/8/d/d/8dd72ac0-814b-4629-9114-caa3bd490174_medium/abyssal-dragon-rising-stockcake.jpg" alt="Le Dragon abyssal"><div class="face-shade"></div><div class="face-brand">SHEMS <span>·</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 05</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>700 €</strong></div><div class="face-bottom"><span>ÉDITION 05</span><span>· · ·</span></div></div></div><h3>Le Dragon abyssal</h3><p>Une créature marine fantastique dans des nuances saphir.</p><div class="row"><span class="price">700 €</span><a class="buy-btn" href="https://wa.me/?text=Bonjour%20SHEMS%20CARD%2C%20je%20souhaite%20commander%20Le%20Dragon%20abyssal%20(%C3%A9dition%2005)%20au%20prix%20affich%C3%A9%20de%20700%20%E2%82%AC.%20Merci%20de%20me%20communiquer%20les%20modalit%C3%A9s%20et%20moyens%20de%20paiement." target="_blank" rel="noopener">ACHETER · WHATSAPP</a></div></article><article class="card" style="--accent:#c18cff"><div class="cardtop"><span>ÉDITION 06</span><span>SHEMS ·</span></div><div class="art"><div class="card-face" style="--card-accent:#d4a1ff"><img class="card-creature" src="https://images.stockcake.com/public/2/0/c/20cfc4bd-abc6-47a2-a4bf-7208b77b90af_medium/cosmic-panther-emerges-stockcake.jpg" alt="La Reine cosmique"><div class="face-shade"></div><div class="face-brand">SHEMS <span>·</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 06</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>800 €</strong></div><div class="face-bottom"><span>ÉDITION 06</span><span>· · ·</span></div></div></div><h3>La Reine cosmique</h3><p>Une panthère mystique sous une constellation violette.</p><div class="row"><span class="price">800 €</span><a class="buy-btn" href="https://wa.me/?text=Bonjour%20SHEMS%20CARD%2C%20je%20souhaite%20commander%20La%20Reine%20cosmique%20(%C3%A9dition%2006)%20au%20prix%20affich%C3%A9%20de%20800%20%E2%82%AC.%20Merci%20de%20me%20communiquer%20les%20modalit%C3%A9s%20et%20moyens%20de%20paiement." target="_blank" rel="noopener">ACHETER · WHATSAPP</a></div></article><article class="card" style="--accent:#e9bb75"><div class="cardtop"><span>ÉDITION 07</span><span>SHEMS ·</span></div><div class="art"><div class="card-face" style="--card-accent:#e8bb82"><img class="card-creature" src="https://images.stockcake.com/public/1/f/5/1f5a0f76-b937-4c1a-a45d-4f8deab24d71_medium/majestic-griffin-guardian-stockcake.jpg" alt="Le Griffon impérial"><div class="face-shade"></div><div class="face-brand">SHEMS <span>·</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 07</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>900 €</strong></div><div class="face-bottom"><span>ÉDITION 07</span><span>· · ·</span></div></div></div><h3>Le Griffon impérial</h3><p>Un gardien légendaire aux reflets bronze et or profond.</p><div class="row"><span class="price">900 €</span><a class="buy-btn" href="https://wa.me/?text=Bonjour%20SHEMS%20CARD%2C%20je%20souhaite%20commander%20Le%20Griffon%20imp%C3%A9rial%20(%C3%A9dition%2007)%20au%20prix%20affich%C3%A9%20de%20900%20%E2%82%AC.%20Merci%20de%20me%20communiquer%20les%20modalit%C3%A9s%20et%20moyens%20de%20paiement." target="_blank" rel="noopener">ACHETER · WHATSAPP</a></div></article><article class="card" style="--accent:#ffe28a"><div class="cardtop"><span>ÉDITION 08</span><span>SHEMS ·</span></div><div class="art"><div class="card-face" style="--card-accent:#ffe6a0"><img class="card-creature" src="https://images.stockcake.com/public/3/d/f/3dfed0d0-567f-47e3-a442-e6e7b3168616_medium/cosmic-dragon-majesty-stockcake.jpg" alt="Le Souverain des étoiles"><div class="face-shade"></div><div class="face-brand">SHEMS <span>·</span> CARD</div><div class="face-edition">COLLECTION PRIVÉE · 08</div><div class="face-money"><span class="money-symbol">€</span><span class="money-label">VALEUR AFFICHÉE</span><strong>1 000 €</strong></div><div class="face-bottom"><span>ÉDITION 08</span><span>· · ·</span></div></div></div><h3>Le Souverain des étoiles</h3><p>Un dragon céleste serti de lumière, pour l’édition ultime.</p><div class="row"><span class="price">1 000 €</span><a class="buy-btn" href="https://wa.me/?text=Bonjour%20SHEMS%20CARD%2C%20je%20souhaite%20commander%20Le%20Souverain%20des%20%C3%A9toiles%20(%C3%A9dition%2008)%20au%20prix%20affich%C3%A9%20de%201%20000%20%E2%82%AC.%20Merci%20de%20me%20communiquer%20les%20modalit%C3%A9s%20et%20moyens%20de%20paiement." target="_blank" rel="noopener">ACHETER · WHATSAPP</a></div></article>
 </div><div class="note">Les illustrations représentent des concepts graphiques de la collection. Les fonctionnalités, frais, conditions, critères d’éligibilité et éventuels montants associés doivent être confirmés par des documents vérifiables avant tout paiement. Aucun gain ni rendement n’est garanti par cette page.</div></div></section>
 <section><div class="wrap"><div class="head"><div class="eyebrow">La collection</div><h2>Huit créations. Une signature.</h2></div><div class="steps"><div class="step"><b>Une identité visuelle</b><span class="muted">Chaque carte possède son propre univers artistique.</span></div><div class="step"><b>Une finition premium</b><span class="muted">Des cadres métalliques, des reflets et des détails lumineux.</span></div><div class="step"><b>Une collection numérotée</b><span class="muted">Huit éditions présentées dans une galerie immersive.</span></div></div></div></section>
-<section id="contact"><div class="wrap"><div class="contact"><div class="eyebrow">Contact SHEMS CARD</div><h2>Présentation de la collection</h2><p class="muted">Espace de présentation SHEMS CARD.</p><p><b>E-mail :</b> À renseigner</p><p><b>WhatsApp :</b> Numéro de contact à ajouter.</p><a class="whatsapp-order" href="https://wa.me/?text=Bonjour%20SHEMS%20CARD%2C%20je%20souhaite%20recevoir%20les%20informations%20pour%20commander." target="_blank" rel="noopener">CONTACTER SUR WHATSAPP</a></div></div></section></main><footer><div class="wrap">SHEMS CARD  Collection privée · Éditions numérotées</div></footer><script>
+<section id="contact"><div class="wrap"><div class="contact"><div class="eyebrow">Contact SHEMS CARD</div><h2>Présentation de la collection</h2><p class="muted">Espace de présentation SHEMS CARD.</p><p><b>E-mail :</b> À renseigner</p><p><b>WhatsApp :</b> Numéro de contact à ajouter.</p><a class="whatsapp-order" href="https://wa.me/?text=Bonjour%20SHEMS%20CARD%2C%20je%20souhaite%20recevoir%20les%20informations%20pour%20commander." target="_blank" rel="noopener">CONTACTER SUR WHATSAPP</a></div></div></section></main><footer><div class="wrap">SHEMS CARD  Collection privée · Éditions numérotées</div></footer>
+<script>
 (()=> {
-  const markReady=()=>document.documentElement.classList.add('site-content-ready');
-  const prepareMedia=()=>{
-    const images=[...document.images];
-    let firstVisible=true;
-    for(const img of images){
-      const r=img.getBoundingClientRect();
-      const aboveFold=r.top < window.innerHeight && r.bottom > 0;
-      if(aboveFold){
-        img.loading='eager';
-        if(firstVisible && !img.hasAttribute('fetchpriority')) img.fetchPriority='high';
-        firstVisible=false;
-      } else {
-        img.loading='lazy';
-      }
-      if(!img.hasAttribute('decoding')) img.decoding='async';
-    }
-  };
-  const waitForCriticalMedia=()=>{
-    prepareMedia();
-    const critical=[...document.images].filter(img=>{
-      const r=img.getBoundingClientRect();
-      return r.top < window.innerHeight && r.bottom > 0 && !img.complete;
-    });
-    const settled=Promise.all(critical.map(img=>new Promise(resolve=>{
-      img.addEventListener('load',resolve,{once:true});
-      img.addEventListener('error',resolve,{once:true});
-    })));
-    return Promise.race([settled,new Promise(resolve=>setTimeout(resolve,1800))]);
-  };
-  document.addEventListener('DOMContentLoaded',()=>{
-    waitForCriticalMedia().then(()=>requestAnimationFrame(markReady));
-    if('IntersectionObserver' in window){
-      const observer=new IntersectionObserver(entries=>{
-        for(const entry of entries) if(entry.isIntersecting){
-          entry.target.querySelectorAll('img').forEach(img=>{if(!img.hasAttribute('fetchpriority'))img.loading='lazy';});
-          observer.unobserve(entry.target);
-        }
-      },{rootMargin:'300px 0px'});
-      document.querySelectorAll('main section, main .page').forEach(el=>observer.observe(el));
-    }
-  },{once:true});
-  window.addEventListener('load',()=>{prepareMedia();markReady();},{once:true});
+ const root=document.documentElement;
+ const once=(target,event)=>new Promise(resolve=>target.addEventListener(event,resolve,{once:true}));
+ const domReady=document.readyState==='loading'?once(document,'DOMContentLoaded'):Promise.resolve();
+ const pageLoad=window.__siteLoadPromise||(document.readyState==='complete'?Promise.resolve():Promise.race([once(window,'load'),new Promise(resolve=>setTimeout(resolve,5000))]));
+ const dataReady=()=>root.dataset.dataReady==='true'?Promise.resolve():Promise.race([once(document,'site:data-ready'),new Promise(resolve=>setTimeout(resolve,12000))]);
+ const prepareMedia=()=>{
+  let heroPriorityUsed=false;
+  for(const img of document.images){
+   const box=img.getBoundingClientRect();
+   const visible=box.top<window.innerHeight&&box.bottom>0;
+   if(visible){
+    img.loading='eager';
+    if(!heroPriorityUsed&&!img.hasAttribute('fetchpriority')){img.fetchPriority='high';heroPriorityUsed=true}
+   }else{img.loading='lazy'}
+   if(!img.hasAttribute('decoding'))img.decoding='async';
+   if(!img.hasAttribute('width')&&!img.hasAttribute('height')){
+    const w=img.getAttribute('width'),h=img.getAttribute('height');
+    if(w&&h)img.style.aspectRatio=w+'/'+h;
+   }
+  }
+ };
+ const decodeCriticalImages=async()=>{
+  prepareMedia();
+  const critical=[...document.images].filter(img=>{
+   const r=img.getBoundingClientRect();return r.top<window.innerHeight&&r.bottom>0;
+  });
+  await Promise.all(critical.map(img=>{
+   if(typeof img.decode==='function')return img.decode().catch(()=>undefined);
+   if(img.complete)return Promise.resolve();
+   return new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true})});
+  }));
+ };
+ const reveal=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('site-content-ready')));
+ domReady.then(async()=>{
+  prepareMedia();
+  const observer='IntersectionObserver'in window?new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting){
+    entry.target.querySelectorAll('img').forEach(img=>{if(!img.hasAttribute('fetchpriority'))img.loading='lazy'});
+    observer.unobserve(entry.target);
+   }
+  },{rootMargin:'320px 0px'}):null;
+  if(observer)document.querySelectorAll('main section,main .page').forEach(section=>observer.observe(section));
+  await Promise.all([pageLoad,decodeCriticalImages(),dataReady()]);
+  reveal();
+ });
+ window.addEventListener('load',()=>{prepareMedia();if(root.dataset.dataReady!=='false')reveal()},{once:true});
 })();
 </script>
 </body></html>
