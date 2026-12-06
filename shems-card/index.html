@@ -202,6 +202,24 @@ footer{background:#0a100e;border-top:1px solid #c7a66a66;color:#c9b78f;font:600 
 .buy-btn:hover{background:#e0c48d}
 .contact .whatsapp-order{display:inline-block;margin-top:10px;padding:13px 18px;background:#c7a66a;color:#17211c;font:700 .68rem 'Orbitron',sans-serif;letter-spacing:.06em;text-decoration:none}
 @media(max-width:560px){.buy-btn{font-size:.49rem;padding:9px 7px}.card .row{gap:6px}}
+
+/* Responsive and accessibility safety layer */
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,iframe{max-width:100%}
+img{height:auto}
+svg{max-width:100%}
+button,input,select,textarea{max-width:100%;font:inherit}
+:where(.container,.wrap,main,section,article,header,footer){min-width:0}
+:where(.grid,.hero-grid,.heroGrid,.heroGrid,.services,.portfolio,.product-grid,.detail-grid,.about,.split){min-width:0}
+@media(max-width:480px){
+  :where(.container,.wrap){width:calc(100% - 28px);max-width:100%}
+  :where(img,video,iframe){height:auto}
+  :where(input,select,textarea,button){min-width:0}
+  :where(p,h1,h2,h3,a,button){overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style></head><body>
 <header><div class="wrap nav"><a class="logo" href="#">SHEMS <span>CARD</span></a><nav><a href="#collection">Collection</a><a href="#avantages">Univers</a><a href="#contact">Contact</a></nav></div></header>
 <main><section class="hero"><div class="wrap"><div class="heroGrid"><div><div class="eyebrow">Une collection de cartes financières futuristes</div><h1>Entrez dans l’univers <span class="gold">SHEMS CARD.</span></h1><p>Une collection de cartes de prestige, conçues comme des pièces visuelles uniques. Découvrez les créations et demandez le dossier détaillé de la formule qui vous intéresse.</p><a class="btn" href="#collection">Explorer la collection ·</a><a class="btn ghost" href="#contact">Demander les informations</a></div><div class="cover"><img class="coverPhoto" src="https://images.stockcake.com/public/3/d/f/3dfed0d0-567f-47e3-a442-e6e7b3168616_medium/cosmic-dragon-majesty-stockcake.jpg" alt="Dragon céleste de la collection SHEMS CARD"><div class="cover-caption"><span>COLLECTION SIGNATURE</span><strong>La puissance des légendes.</strong></div></div></div><div class="features" id="avantages"><div><b>8 univers</b>Identités visuelles distinctes</div><div><b>Finitions</b>Design de collection</div><div><b>Dossier</b>Informations sur demande</div><div><b>Transparence</b>Conditions à examiner</div></div></div></section>
