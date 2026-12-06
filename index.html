@@ -336,6 +336,24 @@ html{overscroll-behavior-y:contain}
 #kn-pull-refresh .kn-spinner{width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:knRefreshSpin .7s linear infinite}
 @keyframes knRefreshSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#kn-pull-refresh{transition:none}#kn-pull-refresh .kn-spinner{animation:none}}
+
+/* Responsive and accessibility safety layer */
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,iframe{max-width:100%}
+img{height:auto}
+svg{max-width:100%}
+button,input,select,textarea{max-width:100%;font:inherit}
+:where(.container,.wrap,main,section,article,header,footer){min-width:0}
+:where(.grid,.hero-grid,.heroGrid,.heroGrid,.services,.portfolio,.product-grid,.detail-grid,.about,.split){min-width:0}
+@media(max-width:480px){
+  :where(.container,.wrap){width:calc(100% - 28px);max-width:100%}
+  :where(img,video,iframe){height:auto}
+  :where(input,select,textarea,button){min-width:0}
+  :where(p,h1,h2,h3,a,button){overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
