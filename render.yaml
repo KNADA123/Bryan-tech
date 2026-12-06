@@ -1,0 +1,81 @@
+services:
+  - type: web
+    name: bryan-tech
+    runtime: static
+    branch: main
+    buildCommand: echo 'Static website ready'
+    staticPublishPath: .
+    autoDeployTrigger: commit
+    headers:
+      - path: /
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
+      - path: /index.html
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
+      - path: /*.html
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
+      - path: /**/*.html
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
+  - type: web
+    name: bnp-paribas-demo
+    runtime: static
+    branch: main
+    buildCommand: ""
+    staticPublishPath: bnp-paribas-demo
+    autoDeployTrigger: commit
+    headers:
+      - path: /
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
+      - path: /index.html
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
+      - path: /*.html
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
+      - path: /**/*.html
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
+  - type: web
+    name: espaces-finances
+    runtime: static
+    branch: main
+    buildCommand: echo "Static site ready"
+    staticPublishPath: bnp-paribas-demo
+    autoDeployTrigger: commit
+    headers:
+      - path: /
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
+      - path: /index.html
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
+      - path: /*.html
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
+      - path: /**/*.html
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
+  - type: web
+    name: shems-card
+    runtime: static
+    branch: main
+    buildCommand: ""
+    staticPublishPath: shems-card
+    autoDeployTrigger: commit
+    headers:
+      - path: /
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
+      - path: /index.html
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
+      - path: /*.html
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
+      - path: /**/*.html
+        name: Cache-Control
+        value: "no-cache, no-store, must-revalidate"
