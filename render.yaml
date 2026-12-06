@@ -43,7 +43,7 @@ services:
     name: espaces-finances
     runtime: static
     branch: main
-    buildCommand: ""
+    buildCommand: echo "Static site ready"
     staticPublishPath: bnp-paribas-demo
     autoDeployTrigger: commit
     headers:
