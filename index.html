@@ -653,4 +653,40 @@ document.querySelectorAll('.project-card').forEach((card,i)=>{
  window.addEventListener('load',prepareMedia,{once:true});
 })();
 </script>
+
+<!-- Progressive UX enhancement: non-invasive loading feedback and media performance -->
+<style id="ux-progressive-enhancements">
+#ux-navigation-progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;z-index:2147483000;background:linear-gradient(90deg,#60a5fa,#34d399);opacity:0;pointer-events:none;transition:width .22s ease,opacity .2s ease}
+#ux-navigation-progress.is-active{opacity:1;width:72%}
+#ux-navigation-progress.is-complete{opacity:1;width:100%}
+@media(prefers-reduced-motion:reduce){#ux-navigation-progress{transition:none}}
+:where(a,button,input,select,textarea,[role=button]):focus-visible{outline:2px solid #60a5fa;outline-offset:3px}
+img[loading="lazy"]{content-visibility:auto}
+</style>
+<div id="ux-navigation-progress" aria-hidden="true"></div>
+<script id="ux-progressive-enhancements-script">
+(()=>{'use strict';
+if(window.__uxProgressiveEnhancements)return;window.__uxProgressiveEnhancements=true;
+const bar=document.getElementById('ux-navigation-progress');if(!bar)return;
+let doneTimer;
+const start=()=>{clearTimeout(doneTimer);bar.classList.remove('is-complete');bar.classList.add('is-active');};
+const finish=()=>{bar.classList.remove('is-active');bar.classList.add('is-complete');doneTimer=setTimeout(()=>bar.classList.remove('is-complete'),280);};
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href]');
+ if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ if(link.target&&link.target!=='_self'||link.hasAttribute('download'))return;
+ let target;try{target=new URL(link.href,location.href)}catch{return}
+ if(target.origin!==location.origin||target.pathname===location.pathname&&target.search===location.search&&target.hash)return;
+ start();
+},{capture:true});
+document.addEventListener('submit',event=>{if(!event.defaultPrevented)start();},{capture:true});
+window.addEventListener('pageshow',finish,{passive:true});
+window.addEventListener('pagehide',finish,{passive:true});
+document.querySelectorAll('img').forEach((img,index)=>{
+ if(!img.hasAttribute('loading')&&index>1)img.loading='lazy';
+ if(!img.hasAttribute('decoding'))img.decoding='async';
+});
+})();
+</script>
+
 </body></html>
