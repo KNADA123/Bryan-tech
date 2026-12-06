@@ -3,7 +3,7 @@ services:
     name: bryan-tech
     runtime: static
     branch: main
-    buildCommand: echo "Static site ready"
+    buildCommand: echo 'Static website ready'
     staticPublishPath: .
     autoDeployTrigger: commit
     headers:
@@ -23,7 +23,7 @@ services:
     name: bnp-paribas-demo
     runtime: static
     branch: main
-    buildCommand: echo "Static site ready"
+    buildCommand: ""
     staticPublishPath: bnp-paribas-demo
     autoDeployTrigger: commit
     headers:
@@ -43,7 +43,7 @@ services:
     name: espaces-finances
     runtime: static
     branch: main
-    buildCommand: echo "Static site ready"
+    buildCommand: ""
     staticPublishPath: bnp-paribas-demo
     autoDeployTrigger: commit
     headers:
@@ -63,7 +63,7 @@ services:
     name: shems-card
     runtime: static
     branch: main
-    buildCommand: echo "Static site ready"
+    buildCommand: ""
     staticPublishPath: shems-card
     autoDeployTrigger: commit
     headers:
